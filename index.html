@@ -72,7 +72,8 @@ h1, h2, h3, h4, p { margin: 0; text-wrap: balance; }
 
 .page { max-width: 800px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
 body[data-view="edit"] #viewReport { display: none; }
-body[data-view="report"] #viewEdit, body[data-view="report"] .genbar, body[data-view="report"] .prog { display: none; }
+body[data-view="report"] #viewEdit, body[data-view="report"] .genbar, body[data-view="report"] .prog,
+body[data-view="shared"] #viewEdit, body[data-view="shared"] .genbar, body[data-view="shared"] .prog { display: none; }
 #viewEdit { padding-bottom: 110px; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
@@ -150,6 +151,7 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--br
 /* Report view */
 .report-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .report-actions .btn { flex: 1 1 150px; }
+.hint-line { font-size: 12.5px; color: var(--muted); }
 .done-banner { background: var(--sky); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
 .done-banner h2 { font-family: var(--display); font-size: 18px; font-weight: 700; }
 .done-banner p { color: var(--muted); font-size: 14px; margin-top: 2px; }
@@ -304,19 +306,24 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--br
     <p class="sub" style="flex:1 1 220px;margin:0">처음부터 다시 쓰려면 입력과 이미지를 모두 비울 수 있어요.</p>
     <button class="btn small" id="btnClear" type="button">모두 비우기</button>
   </div>
+  <p class="hint-line" style="text-align:center">버전 1.3 · 공유 링크 지원</p>
 </main>
 
 <!-- 리포트 화면 -->
 <main class="page" id="viewReport" aria-label="리포트">
   <div class="done-banner">
-    <h2>리포트가 완성됐어요</h2>
-    <p>발표자 모드로 바로 발표하거나, 텍스트로 복사해 공유할 수 있어요.</p>
+    <h2 id="bannerH">리포트가 완성됐어요</h2>
+    <p id="bannerP">발표자 모드로 바로 발표하거나, 링크나 파일로 공유할 수 있어요.</p>
   </div>
   <div class="report-actions">
     <button class="btn primary" type="button" id="btnPresent">발표자 모드 시작</button>
+    <button class="btn" type="button" id="btnShare">공유 링크 만들기</button>
+    <button class="btn" type="button" id="btnFile">이미지 포함 파일 저장</button>
     <button class="btn" type="button" id="btnCopy">텍스트 복사</button>
     <button class="btn" type="button" id="btnBack">수정하러 가기</button>
+    <button class="btn" type="button" id="btnMake" hidden>나도 리포트 만들기</button>
   </div>
+  <p class="hint-line" id="shareNote">공유 링크에는 텍스트만 담겨요. 링크를 아는 사람은 누구나 내용을 볼 수 있으니 사내 비공개 정보는 넣지 마세요. 이미지는 "이미지 포함 파일 저장"으로 따로 전달하세요.</p>
 
   <article class="paper" id="paper">
     <div class="paper-head">
@@ -753,6 +760,7 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--br
       box.appendChild(fg);
     });
   }
+  function todayStr() { return new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }); }
   function renderReport() {
     var tr = TRACKS[state.track];
     $("rBadge").textContent = state.track;
@@ -761,7 +769,7 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--br
     var meta = [];
     if (state.team.trim()) meta.push(state.team.trim());
     if (state.members.trim()) meta.push(state.members.trim());
-    meta.push(new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }));
+    meta.push(state.shownDate || todayStr());
     $("rMeta").textContent = meta.join("  |  ");
     setP("rIssue", state.issue);
     setP("rReason", state.reason);
@@ -1078,11 +1086,137 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--br
     if (!started) showDialog(text);
   });
 
+  /* ---------- 공유 링크 / 파일 저장 ---------- */
+  var CANON = "https://jiny-ng.github.io/meta-report/";
+
+  function b64u(bytes) {
+    var s = "", CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64u(str) {
+    var b = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (b.length % 4) b += "=";
+    var bin = atob(b), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  async function readAll(readable) {
+    var reader = readable.getReader(), chunks = [], total = 0;
+    for (;;) {
+      var r = await reader.read();
+      if (r.done) break;
+      chunks.push(r.value); total += r.value.length;
+    }
+    var out = new Uint8Array(total), off = 0;
+    chunks.forEach(function (c) { out.set(c, off); off += c.length; });
+    return out;
+  }
+  async function pipeBytes(bytes, stream) {
+    var w = stream.writable.getWriter();
+    w.write(bytes).catch(function () {});
+    w.close().catch(function () {});
+    return readAll(stream.readable);
+  }
+  async function packPayload(obj) {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (typeof CompressionStream === "function") {
+      try { return "z." + b64u(await pipeBytes(bytes, new CompressionStream("deflate-raw"))); } catch (e) {}
+    }
+    return "j." + b64u(bytes);
+  }
+  async function unpackPayload(tok) {
+    var kind = tok.slice(0, 2), bytes = unb64u(tok.slice(2));
+    if (kind === "z.") {
+      if (typeof DecompressionStream !== "function") throw new Error("nodecomp");
+      bytes = await pipeBytes(bytes, new DecompressionStream("deflate-raw"));
+    } else if (kind !== "j.") { throw new Error("bad"); }
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function sharePayload() {
+    var o = { v: 1, tr: state.track, tm: state.team, mb: state.members, d: state.shownDate || todayStr() };
+    TEXT_KEYS.forEach(function (k) { o[k] = state[k]; });
+    return o;
+  }
+  function copyText(text, okMsg) {
+    var started = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () { showDialog(text); });
+        started = true;
+      }
+    } catch (err) { started = false; }
+    if (!started) showDialog(text);
+  }
+
+  $("btnShare").addEventListener("click", async function () {
+    var base = /github\.io$/.test(location.hostname) ? location.href.split("#")[0] : CANON;
+    var tok;
+    try { tok = await packPayload(sharePayload()); }
+    catch (e) { toast("링크를 만들지 못했어요"); return; }
+    var link = base + "#r=" + tok;
+    copyText(link, link.length > 6000
+      ? "링크를 복사했어요. 길이가 길어(" + link.length + "자) 메신저에서 잘리면 텍스트 복사를 이용하세요"
+      : "공유 링크를 복사했어요");
+  });
+
+  function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  $("btnFile").addEventListener("click", function () {
+    renderReport();
+    var css = document.querySelector("style").textContent;
+    var title = state.title.trim() || "META 리포트";
+    var html = '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+      "<title>" + escHtml(title) + "</title>" +
+      '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">' +
+      "<style>" + css + "</style></head>" +
+      '<body data-view="report"><main class="page">' + $("paper").outerHTML + "</main></body></html>";
+    var name = ((state.team.trim() || title).replace(/[\\\/:*?"<>|]/g, "").slice(0, 40) || "META리포트") + " 리포트.html";
+    try {
+      var blob = new Blob([html], { type: "text/html" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+      toast("파일을 저장했어요. 다운로드 폴더를 확인하세요");
+    } catch (e) { toast("이 화면에서는 파일 저장이 막혀 있어요. 배포 주소에서 사용해 주세요"); }
+  });
+
+  $("btnMake").addEventListener("click", function () { location.href = location.href.split("#")[0]; });
+
+  function startShared(tok) {
+    document.body.setAttribute("data-view", "shared");
+    $("btnBack").hidden = true; $("btnShare").hidden = true; $("btnFile").hidden = true;
+    $("shareNote").hidden = true; $("btnMake").hidden = false;
+    $("paper").hidden = true;
+    var guard = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 4000); });
+    Promise.race([unpackPayload(tok), guard]).then(function (o) {
+      state.track = TRACKS[o.tr] ? o.tr : "T";
+      state.team = String(o.tm || ""); state.members = String(o.mb || "");
+      TEXT_KEYS.forEach(function (k) { state[k] = typeof o[k] === "string" ? o[k] : ""; });
+      state.shownDate = typeof o.d === "string" ? o.d : "";
+      $("bannerH").textContent = "공유받은 리포트";
+      $("bannerP").textContent = "이 링크에는 텍스트만 담겨 있어요. 이미지는 포함되지 않아요. 발표자 모드로 바로 발표할 수 있어요.";
+      renderReport();
+      $("paper").hidden = false;
+    }).catch(function () {
+      $("bannerH").textContent = "링크를 읽을 수 없어요";
+      $("bannerP").textContent = "링크가 중간에 잘렸거나 올바르지 않아요. 링크를 만든 사람에게 다시 받아 주세요.";
+      $("btnPresent").hidden = true; $("btnCopy").hidden = true;
+    });
+  }
+
   /* 시작 */
+  var sharedTok = /^#r=(.+)$/.exec(location.hash);
   buildSteps();
-  load();
-  render(false);
-  IMG_IDS.forEach(renderThumbs);
+  if (sharedTok) {
+    startShared(sharedTok[1]);
+  } else {
+    load();
+    render(false);
+    IMG_IDS.forEach(renderThumbs);
+  }
+  window.addEventListener("hashchange", function () { location.reload(); });
 })();
 </script>
 </body>
