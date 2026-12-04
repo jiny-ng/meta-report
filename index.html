@@ -162,9 +162,9 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 .sl.dark.th-teal { --a1: #18A9C7; --a2: #6FD8EE; }
 .sl.dark.th-gray { --a1: #6B7A99; --a2: #A9B6D1; }
 .sl-bar { flex: none; height: 1.2cqw; background: linear-gradient(90deg, var(--a1), var(--a2)); }
-.sl-in { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 3.2cqw 4.2cqw 0; }
-.sl-t { font-family: var(--display); font-weight: 700; font-size: calc(4.4cqw * var(--fs, 1) * var(--tm, 1)); line-height: 1.3; letter-spacing: -.01em; color: var(--sl-title); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; flex: none; }
-.sl-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 3cqw; margin-top: 2.6cqw; padding-bottom: 1cqw; }
+.sl-in { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4.8cqw 6.2cqw 0; }
+.sl-t { font-family: var(--display); font-weight: 700; font-size: calc(5.45cqw * var(--fs, 1) * var(--tm, 1)); line-height: 1.3; letter-spacing: -.01em; color: var(--sl-title); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; flex: none; }
+.sl-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 4cqw; margin-top: 4.6cqw; padding-bottom: 1.4cqw; }
 .sl-main.two { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 .sl.lay-left .sl-main.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
 .sl.lay-left .sl-main.two .sl-pics { order: -1; }
@@ -179,6 +179,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 .sl.ta-center .sl-t { text-align: center; } .sl.ta-right .sl-t { text-align: right; } .sl.ta-left .sl-t { text-align: left; }
 .sl.ba-center .sl-b { text-align: center; } .sl.ba-right .sl-b { text-align: right; } .sl.ba-left .sl-b { text-align: left; }
 .sl.t-thin .sl-t { font-weight: 500; }
+.sl.bv-middle .sl-b { display: flex; flex-direction: column; justify-content: center; }
+.sl.bv-bottom .sl-b { display: flex; flex-direction: column; justify-content: flex-end; }
 .sl.img-border .sl-pics img { outline: .3cqw solid var(--a2); outline-offset: -.3cqw; }
 .sl.img-round .sl-pics img { border-radius: 2.4cqw; }
 .sl .hl { background: linear-gradient(transparent 50%, var(--hlc, #FFE66B) 50%); padding: 0 .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -192,9 +194,9 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 .sl-pics figure { margin: 0; min-height: 0; display: flex; flex-direction: column; gap: .4cqw; }
 .sl-pics img { flex: 1; min-height: 0; width: 100%; object-fit: contain; background: var(--sl-imgbg); border-radius: .8cqw; display: block; }
 .sl-pics figcaption { flex: none; font-size: 1.6cqw; color: var(--sl-muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sl-f { flex: none; display: flex; justify-content: space-between; gap: 2cqw; font-size: 1.5cqw; color: var(--sl-muted); padding: .8cqw 4.2cqw 1.5cqw; }
-.sl.only-title .sl-in { justify-content: center; padding-bottom: 3cqw; }
-.sl.only-title .sl-t { font-size: calc(6.4cqw * var(--fs, 1) * var(--tm, 1)); -webkit-line-clamp: 4; }
+.sl-f { flex: none; display: flex; justify-content: space-between; gap: 2cqw; font-size: 1.5cqw; color: var(--sl-muted); padding: .8cqw 6.2cqw 1.8cqw; }
+.sl.only-title .sl-in { justify-content: center; padding-bottom: 4cqw; }
+.sl.only-title .sl-t { font-size: calc(7.45cqw * var(--fs, 1) * var(--tm, 1)); -webkit-line-clamp: 4; }
 
 /* 편집 화면 */
 .strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; margin-top: 14px; scroll-snap-type: x proximity; }
@@ -237,6 +239,20 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 .dnote b { color: var(--brand-deep); margin-right: 4px; }
 .dnote div + div { margin-top: 2px; }
 .applied { min-height: 0; }
+.dprev { position: sticky; top: 58px; z-index: 6; background: var(--surface); padding: 10px 0 8px; margin-top: 10px; border-bottom: 1px solid var(--line); }
+.dtabs { display: flex; gap: 6px; margin-top: 12px; }
+.dtab { flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; min-height: 44px; font-weight: 700; font-size: 14px; cursor: pointer; padding: 4px 6px; }
+.dtab[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.drow { margin-top: 14px; }
+.dl { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.dbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; min-height: 40px; padding: 4px 12px; font-size: 14px; cursor: pointer; }
+.dbtn:hover { border-color: var(--brand); }
+.dbtn[aria-pressed="true"] { background: var(--sky); border-color: var(--brand); color: var(--brand-deep); font-weight: 700; }
+.sws { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); padding: 0; cursor: pointer; flex: none; }
+.sw[aria-pressed="true"] { outline: 3px solid var(--brand); outline-offset: 2px; }
+.dfoot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 
 /* Toast + dialog */
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 99px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: .25s; z-index: 200; max-width: calc(100% - 32px); text-align: center; }
@@ -265,6 +281,13 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.3); cursor: pointer; }
 .dots button[aria-current="true"] { background: #fff; transform: scale(1.25); }
 
+@media (max-width: 700px) {
+  .genbar { padding-top: 8px; }
+  .genbar-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .genbar-msg { grid-column: 1 / -1; flex: none; font-size: 12.5px; line-height: 1.4; }
+  .genbar .btn { min-height: 44px; width: 100%; padding: 6px 8px; }
+  .genbar .btn.primary { font-size: 15px; padding: 6px 8px; }
+}
 @media (max-width: 560px) {
   .tracks { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .track { padding: 10px 12px; }
@@ -313,7 +336,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 
   <div class="card">
     <div class="eyebrow">시작</div>
-    <h2>트랙과 조 선택</h2>
+    <h2>트랙 &amp; 조 선택하기</h2>
     <p class="sub">조별로 Technology, Customer, Business 트랙 중 하나를 선택합니다.</p>
     <div class="tracks" role="radiogroup" aria-label="트랙 선택">
       <button type="button" class="track" role="radio" data-t="T" aria-checked="true">
@@ -326,7 +349,6 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         <div class="ltr">B</div><div class="nm">Business<small>비즈니스 트랙</small></div><div class="tg">비즈니스적으로 지금 우리가 새롭게 바라보아야 할 것들</div>
       </button>
     </div>
-    <p class="track-note">트랙별 최대 2개 조까지 선택할 수 있어요.</p>
     <div class="two">
       <div class="field">
         <label for="team">조</label>
@@ -349,7 +371,6 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   <div class="card" id="deckCard">
     <div class="eyebrow">슬라이드 덱</div>
     <h2>발표 슬라이드 만들기</h2>
-    <p class="sub">슬라이드를 추가해 제목, 본문, 이미지, 디자인 요청사항을 적어 주세요. 아래 미리보기가 실제 발표 화면이에요.</p>
 
     <div class="strip" id="strip" role="tablist" aria-label="슬라이드 목록"></div>
     <div class="tools">
@@ -364,18 +385,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       <input type="text" id="f_title" data-f="title" placeholder="이 슬라이드의 제목은 무엇인가요?" autocomplete="off">
     </div>
     <div class="field">
-      <label for="f_td">제목 디자인 요청사항 <span class="opt">(선택)</span></label>
-      <textarea id="f_td" data-f="td" rows="2" placeholder="제목을 어떻게 꾸밀까요? (예: 가운데 정렬, 크게, 초록색, 노란 형광펜)"></textarea>
-      <p class="hint-line applied" id="app_td" aria-live="polite"></p>
-    </div>
-    <div class="field">
       <label for="f_body">본문 <span class="opt">(선택)</span></label>
       <textarea id="f_body" data-f="body" rows="5" placeholder="이 슬라이드에서 전달할 핵심 내용은 무엇인가요?"></textarea>
-    </div>
-    <div class="field">
-      <label for="f_bd">본문 디자인 요청사항 <span class="opt">(선택)</span></label>
-      <textarea id="f_bd" data-f="bd" rows="2" placeholder="본문을 어떻게 꾸밀까요? (예: 글머리 기호, 글자 크게, 굵게, 연한 파랑 음영)"></textarea>
-      <p class="hint-line applied" id="app_bd" aria-live="polite"></p>
     </div>
     <div class="attach">
       <div class="attach-row">
@@ -385,23 +396,30 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       </div>
       <div class="thumbs" id="thumbsCur"></div>
     </div>
-    <div class="field">
-      <label for="f_design">기타 디자인 요청사항 <span class="opt">(선택)</span></label>
-      <textarea id="f_design" data-f="design" rows="3" placeholder="배경이나 이미지는 어떻게 꾸밀까요? (예: 어두운 배경, 분홍 테마, 이미지 왼쪽에 크게)"></textarea>
-      <p class="hint-line applied" id="designApplied" aria-live="polite"></p>
-    </div>
     <div class="chips" id="chips"></div>
-    <div class="live">
+  </div>
+
+  <div class="card" id="designCard">
+    <div class="eyebrow">디자인</div>
+    <h2>디자인 편집</h2>
+    <p class="sub">미리보기를 보면서 눌러서 꾸며 보세요. 선택한 버튼을 다시 누르면 해제돼요.</p>
+    <div class="dprev">
       <div class="live-lab"><span id="liveLab">슬라이드 1 미리보기</span><span>16:9</span></div>
       <div id="livePrev"></div>
     </div>
+    <div class="dtabs" role="tablist" aria-label="편집할 부분">
+      <button type="button" class="dtab" role="tab" data-tab="t">제목</button>
+      <button type="button" class="dtab" role="tab" data-tab="b">본문</button>
+      <button type="button" class="dtab" role="tab" data-tab="s">슬라이드·이미지</button>
+    </div>
+    <div id="dpanel"></div>
   </div>
 
   <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
     <p class="sub" style="flex:1 1 220px;margin:0">처음부터 다시 쓰려면 입력과 이미지를 모두 비울 수 있어요.</p>
     <button class="btn small" id="btnClear" type="button">모두 비우기</button>
   </div>
-  <p class="hint-line" style="text-align:center">버전 3.3</p>
+  <p class="hint-line" style="text-align:center">버전 4.1</p>
 </main>
 
 <!-- 덱 모아보기 화면 -->
@@ -491,10 +509,11 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     return e;
   }
   function uid() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function newSlide(title) { return { id: uid(), title: title || "", body: "", td: "", bd: "", design: "", images: [] }; }
+  function newSlide(title) { return { id: uid(), title: title || "", body: "", memo: "", st: {}, lg: false, td: "", bd: "", design: "", images: [] }; }
   function seedSlides() { return [newSlide("")]; }
   function cur() { return state.slides[state.sel]; }
-  function anyDesign(sl) { return (sl.td + sl.bd + sl.design).trim().length > 0; }
+  function styleEmpty(st) { return !st || Object.keys(st).length === 0; }
+  function anyDesign(sl) { return (sl.memo + sl.td + sl.bd + sl.design).trim().length > 0 || !styleEmpty(sl.st); }
   function sDone(sl) { return sl.title.trim().length > 0 || sl.body.trim().length > 0 || sl.images.length > 0 || anyDesign(sl); }
 
   function load() {
@@ -506,15 +525,19 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         if (!TRACKS[state.track]) state.track = "T";
         if (Array.isArray(s.slides) && s.slides.length) {
           state.slides = s.slides.slice(0, MAX_SLIDES).map(function (x) {
-            return {
+            var o = {
               id: typeof x.id === "string" ? x.id : uid(),
               title: typeof x.title === "string" ? x.title : "",
               body: typeof x.body === "string" ? x.body : "",
+              memo: typeof x.memo === "string" ? x.memo : "",
+              st: cleanStyle(x.st),
               td: typeof x.td === "string" ? x.td : "",
               bd: typeof x.bd === "string" ? x.bd : "",
               design: typeof x.design === "string" ? x.design : "",
               images: Array.isArray(x.images) ? x.images.filter(function (i) { return i && typeof i.src === "string"; }).slice(0, MAX_IMG) : []
             };
+            o.lg = x.lg === true || (o.td + o.bd + o.design).trim().length > 0;
+            return o;
           });
         }
         if (typeof s.sel === "number") state.sel = s.sel;
@@ -662,14 +685,14 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     return d;
   }
   var HL_FIX = { "#D19A00": "#FFE66B", "#B58105": "#FFD966", "#111827": "#C9CED8" };
-  function hlSpan(text, hex) {
+  function hlSpan(text, col) {
     var sp = el("span", "hl", text);
-    sp.style.setProperty("--hlc", hex ? (HL_FIX[hex] || mix(hex, "#FFFFFF", 0.5)) : "#FFE66B");
+    sp.style.setProperty("--hlc", col || "#FFE66B");
     return sp;
   }
-  function shadeColor(hex, dark) {
-    if (!hex) return dark ? "rgba(255,255,255,.14)" : "#E9EEF8";
-    return dark ? mix(hex, "#0B1F44", 0.6) : mix(hex, "#FFFFFF", 0.82);
+  function shadeCol(col, dark) {
+    if (!col) return dark ? "rgba(255,255,255,.14)" : "#E9EEF8";
+    return dark ? mix(col, "#0B1F44", 0.65) : col;
   }
   function numberize(text) {
     var n = 0;
@@ -688,6 +711,63 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     }).join("\n");
   }
 
+  /* ---------- 디자인 편집기: 슬라이드별 스타일(st) ---------- */
+  var HEXRE = /^#[0-9a-fA-F]{6}$/;
+  function cleanStyle(raw) {
+    var o = {};
+    if (!raw || typeof raw !== "object") return o;
+    function grp(src, spec) {
+      var g = {}, any = false;
+      if (src && typeof src === "object") Object.keys(spec).forEach(function (k) {
+        var v = src[k], t = spec[k];
+        if (v == null) return;
+        if (t === "hex" && typeof v === "string" && HEXRE.test(v)) { g[k] = v; any = true; }
+        else if (t === "num" && typeof v === "number" && v >= 0.5 && v <= 2.5) { g[k] = v; any = true; }
+        else if (t === "bool" && v === true) { g[k] = true; any = true; }
+        else if (Array.isArray(t) && t.indexOf(v) >= 0) { g[k] = v; any = true; }
+      });
+      return any ? g : null;
+    }
+    var AL = ["left", "center", "right"];
+    var t = grp(raw.t, { c: "hex", m: "num", a: AL, thin: "bool", hl: "hex", sh: "hex", shd: "bool" });
+    var b = grp(raw.b, { c: "hex", m: "num", a: AL, bold: "bool", ls: ["b", "n"], lh: "num", hl: "hex", sh: "hex", shd: "bool", va: ["middle", "bottom"] });
+    var sg = grp(raw.s, { th: "hex", dark: "bool", bg: "hex", lay: ["left", "top", "bottom"], big: "bool", ib: "bool", ir: "bool", is: "bool" });
+    if (t) o.t = t; if (b) o.b = b; if (sg) o.s = sg;
+    return o;
+  }
+  function blankField() { return { labels: [], mult: 1, align: "", color: "", bold: false, thin: false, bullets: false, numbered: false, lh: 0, hl: null, shade: null, shadow: false }; }
+  /* 옛 문장형 요청(lg)과 편집기 선택(st)을 합친 최종 스타일 */
+  function effStyle(sl) {
+    var st = sl.st || {}, T = st.t || {}, B = st.b || {}, S = st.s || {};
+    var dz, tdz, bdz;
+    if (sl.lg) {
+      dz = parseDesign(sl.design); tdz = parseField(sl.td, "title"); bdz = parseField(sl.bd, "body");
+      [tdz, bdz].forEach(function (x) {
+        if (x.hl) x.hl = { col: x.hl.hex ? (HL_FIX[x.hl.hex] || mix(x.hl.hex, "#FFFFFF", 0.5)) : "#FFE66B" };
+        if (x.shade) x.shade = { col: x.shade.hex ? mix(x.shade.hex, "#FFFFFF", 0.82) : "" };
+      });
+    } else {
+      dz = { cls: [], tm: 1, bm: 1, bullets: false, labels: [], bg: "", themeBase: "", dark: false };
+      tdz = blankField(); bdz = blankField();
+    }
+    if (T.c) tdz.color = T.c; if (T.m) tdz.mult = T.m; if (T.a) tdz.align = T.a; if (T.thin) tdz.thin = true;
+    if (T.hl) tdz.hl = { col: T.hl }; if (T.sh) tdz.shade = { col: T.sh }; if (T.shd) tdz.shadow = true;
+    if (B.c) bdz.color = B.c; if (B.m) bdz.mult = B.m; if (B.a) bdz.align = B.a; if (B.bold) bdz.bold = true; if (B.lh) bdz.lh = B.lh; if (B.va) bdz.va = B.va;
+    if (B.hl) bdz.hl = { col: B.hl }; if (B.sh) bdz.shade = { col: B.sh }; if (B.shd) bdz.shadow = true;
+    if (B.ls === "n") { bdz.numbered = true; bdz.bullets = false; dz.bullets = false; }
+    else if (B.ls === "b") { bdz.bullets = true; bdz.numbered = false; }
+    if (S.th) dz.themeBase = S.th;
+    if (S.dark && dz.cls.indexOf("dark") < 0) dz.cls.push("dark");
+    dz.dark = dz.cls.indexOf("dark") >= 0;
+    if (S.bg) dz.bg = S.bg;
+    if (S.lay) { dz.cls = dz.cls.filter(function (c) { return !/^lay-(left|top|bottom)$/.test(c); }); dz.cls.push("lay-" + S.lay); }
+    [["big", "lay-big"], ["ib", "img-border"], ["ir", "img-round"], ["is", "img-shadow"]].forEach(function (m) {
+      if (S[m[0]] && dz.cls.indexOf(m[1]) < 0) dz.cls.push(m[1]);
+    });
+    if (dz.dark) dz.bg = "";
+    return { dz: dz, tdz: tdz, bdz: bdz };
+  }
+
   /* ---------- 슬라이드 그리기 ---------- */
   function footText() {
     var tr = TRACKS[state.track];
@@ -695,9 +775,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   }
   function makeSlide(sl, n, withFoot, ph) {
     var hasBody = sl.body.trim().length > 0, hasImg = sl.images.length > 0;
-    var dz = parseDesign(sl.design);
+    var es = effStyle(sl), dz = es.dz, tdz = es.tdz, bdz = es.bdz;
     var r = el("div", "sl" + (!hasBody && !hasImg ? " only-title" : "") + (dz.cls.length ? " " + dz.cls.join(" ") : ""));
-    var tdz = parseField(sl.td, "title"), bdz = parseField(sl.bd, "body");
     var tm = tdz.mult !== 1 ? tdz.mult : dz.tm, bm = bdz.mult !== 1 ? bdz.mult : dz.bm;
     if (tm !== 1) r.style.setProperty("--tm", String(tm));
     if (bm !== 1) r.style.setProperty("--bm", String(bm));
@@ -712,6 +791,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     if (bdz.lh) r.style.setProperty("--lh", String(bdz.lh));
     if (tdz.align) r.classList.add("ta-" + tdz.align);
     if (bdz.align) r.classList.add("ba-" + bdz.align);
+    if (bdz.va) r.classList.add("bv-" + bdz.va);
     if (tdz.thin) r.classList.add("t-thin");
     if (bdz.bold) r.classList.add("b-bold");
     r.appendChild(el("div", "sl-bar"));
@@ -719,8 +799,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     var title = sl.title.trim();
     if (title || ph) {
       var tEl = el("div", "sl-t" + (title ? "" : " ph") + (tdz.shadow ? " tsh" : "") + (tdz.shade ? " shade" : ""));
-      if (tdz.shade) tEl.style.setProperty("--sh", shadeColor(tdz.shade.hex, dz.dark));
-      if (title && tdz.hl) tEl.appendChild(hlSpan(title, tdz.hl.hex)); else tEl.textContent = title || "제목을 입력하세요";
+      if (tdz.shade) tEl.style.setProperty("--sh", shadeCol(tdz.shade.col, dz.dark));
+      if (title && tdz.hl) tEl.appendChild(hlSpan(title, tdz.hl.col)); else tEl.textContent = title || "제목을 입력하세요";
       inn.appendChild(tEl);
     }
     if (hasBody || hasImg) {
@@ -730,8 +810,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         if (bdz.numbered) bt = numberize(bt);
         else if (bdz.bullets || dz.bullets) bt = bulletize(bt);
         var bEl = el("div", "sl-b" + (bdz.shadow ? " tsh" : "") + (bdz.shade ? " shade" : ""));
-        if (bdz.shade) bEl.style.setProperty("--sh", shadeColor(bdz.shade.hex, dz.dark));
-        if (bdz.hl) bEl.appendChild(hlSpan(bt, bdz.hl.hex)); else bEl.textContent = bt;
+        if (bdz.shade) bEl.style.setProperty("--sh", shadeCol(bdz.shade.col, dz.dark));
+        if (bdz.hl) bEl.appendChild(hlSpan(bt, bdz.hl.col)); else bEl.textContent = bt;
         main.appendChild(bEl);
       }
       if (hasImg) {
@@ -818,9 +898,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     var sl = cur();
     $("f_title").value = sl.title;
     $("f_body").value = sl.body;
-    $("f_design").value = sl.design;
-    $("f_td").value = sl.td; $("f_bd").value = sl.bd;
-    autosize($("f_body")); autosize($("f_design")); autosize($("f_td")); autosize($("f_bd"));
+    autosize($("f_body"));
     $("team").value = state.team;
     $("members").value = state.members;
     renderThumbs();
@@ -841,11 +919,140 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       box.appendChild(d);
     });
   }
-  function showApplied(id, text, labels) {
-    var n = $(id);
-    n.textContent = text.trim() ? (labels.length ? "적용됨: " + labels.join(" · ") : "슬라이드에 바로 적용되는 표현이 없어서 메모로만 남아요. 입력창의 예시를 참고해 보세요.") : "";
-    n.style.color = labels.length ? "var(--ok)" : "";
+  /* ---------- 디자인 편집 패널 ---------- */
+  var dtab = "t";
+  var HL_PAL = [["#FFE66B", "노랑"], ["#FFB3D1", "분홍"], ["#A8F0B8", "초록"], ["#A8DDFF", "하늘"], ["#FFC999", "주황"], ["#D8CCFF", "라벤더"], ["#D9F28A", "연두"]];
+  var SH_PAL = [["#E5E7EB", "회색"], ["#D6E2F9", "파랑"], ["#FFF3C4", "노랑"], ["#D8F2E3", "초록"], ["#FDE0EC", "분홍"], ["#E6E0FF", "보라"], ["#FFE4CC", "주황"]];
+  var BG_PAL = [["#E3EDFF", "연한 파랑"], ["#EEF1F6", "연한 회색"], ["#FFF7DB", "연한 노랑"], ["#E3F6EC", "연한 초록"], ["#FDE7EF", "연한 분홍"], ["#ECE9FF", "연한 보라"], ["#E1F3FF", "연한 하늘"], ["#FFEBD6", "연한 주황"]];
+  /* 파워포인트 표준 색 10가지 */
+  var PPT10 = [["#C00000", "진한 빨강"], ["#FF0000", "빨강"], ["#FFC000", "주황"], ["#FFFF00", "노랑"], ["#92D050", "연한 녹색"],
+    ["#00B050", "녹색"], ["#00B0F0", "연한 파랑"], ["#0070C0", "파랑"], ["#002060", "진한 파랑"], ["#7030A0", "보라"]];
+  var TEXT_PAL = PPT10, THEME_PAL = PPT10;
+
+  function getSt(path) {
+    var a = path.split("."), st = cur().st || {};
+    return st[a[0]] ? st[a[0]][a[1]] : undefined;
   }
+  function setSt(path, val) {
+    var a = path.split("."), sl = cur();
+    if (!sl.st) sl.st = {};
+    if (val === undefined) {
+      if (sl.st[a[0]]) { delete sl.st[a[0]][a[1]]; if (!Object.keys(sl.st[a[0]]).length) delete sl.st[a[0]]; }
+    } else { if (!sl.st[a[0]]) sl.st[a[0]] = {}; sl.st[a[0]][a[1]] = val; }
+  }
+  function drow(label, node) {
+    var r = el("div", "drow");
+    r.appendChild(el("span", "dl", label));
+    r.appendChild(node);
+    return r;
+  }
+  function dseg(path, opts) {
+    var d = el("div", "seg"), curV = getSt(path);
+    opts.forEach(function (o) {
+      var b = el("button", "dbtn", o[1]);
+      b.type = "button"; b.setAttribute("data-st", path); b.setAttribute("data-val", String(o[0]));
+      b.setAttribute("aria-pressed", String(o[0] === "" ? curV === undefined : String(curV) === String(o[0])));
+      d.appendChild(b);
+    });
+    return d;
+  }
+  function dsw(path, pal, offLabel) {
+    var d = el("div", "sws"), curV = getSt(path);
+    var off = el("button", "dbtn", offLabel || "기본");
+    off.type = "button"; off.setAttribute("data-st", path); off.setAttribute("data-val", "");
+    off.setAttribute("aria-pressed", String(curV === undefined));
+    d.appendChild(off);
+    pal.forEach(function (c) {
+      var b = el("button", "sw");
+      b.type = "button"; b.style.background = c[0]; b.setAttribute("data-st", path); b.setAttribute("data-val", c[0]);
+      b.setAttribute("aria-label", c[1]); b.title = c[1];
+      b.setAttribute("aria-pressed", String(curV === c[0]));
+      d.appendChild(b);
+    });
+    return d;
+  }
+  function dtg(path, label) {
+    var d = el("div", "seg"), b = el("button", "dbtn", label);
+    b.type = "button"; b.setAttribute("data-tg", path);
+    b.setAttribute("aria-pressed", String(getSt(path) === true));
+    d.appendChild(b);
+    return d;
+  }
+  function dmulti(items) {
+    var d = el("div", "seg");
+    items.forEach(function (it) {
+      var b = el("button", "dbtn", it[1]);
+      b.type = "button"; b.setAttribute("data-tg", it[0]);
+      b.setAttribute("aria-pressed", String(getSt(it[0]) === true));
+      d.appendChild(b);
+    });
+    return d;
+  }
+  var ALIGN = [["left", "왼쪽"], ["center", "가운데"], ["right", "오른쪽"]];
+  function renderDPanel() {
+    var tabs = document.querySelectorAll(".dtab");
+    for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute("aria-selected", String(tabs[i].getAttribute("data-tab") === dtab));
+    var box = $("dpanel");
+    box.innerHTML = "";
+    if (dtab === "t") {
+      box.appendChild(drow("글자색", dsw("t.c", TEXT_PAL)));
+      box.appendChild(drow("크기", dseg("t.m", [["", "기본"], [0.8, "작게"], [1.25, "크게"], [1.5, "아주 크게"]])));
+      box.appendChild(drow("정렬", dseg("t.a", ALIGN)));
+      box.appendChild(drow("글자 모양", dmulti([["t.thin", "얇게"], ["t.shd", "글자 그림자"]])));
+      box.appendChild(drow("형광펜", dsw("t.hl", HL_PAL, "끔")));
+    } else if (dtab === "b") {
+      box.appendChild(drow("글자색", dsw("b.c", TEXT_PAL)));
+      box.appendChild(drow("크기", dseg("b.m", [["", "기본"], [0.85, "작게"], [1.2, "크게"], [1.4, "아주 크게"]])));
+      box.appendChild(drow("정렬", dseg("b.a", ALIGN)));
+      box.appendChild(drow("글자 배치", dseg("b.va", [["", "위쪽"], ["middle", "가운데"], ["bottom", "아래쪽"]])));
+      box.appendChild(drow("목록", dseg("b.ls", [["", "없음"], ["b", "글머리 기호"], ["n", "번호"]])));
+      box.appendChild(drow("줄 간격", dseg("b.lh", [["", "기본"], [1.35, "좁게"], [1.95, "넓게"]])));
+      box.appendChild(drow("글자 모양", dmulti([["b.bold", "굵게"]])));
+    } else {
+      box.appendChild(drow("테마 색(상단 띠·강조)", dsw("s.th", THEME_PAL)));
+      box.appendChild(drow("배경", dmulti([["s.dark", "어두운 배경"]])));
+      box.appendChild(drow("배경색(밝은 배경일 때)", dsw("s.bg", BG_PAL, "흰색")));
+      box.appendChild(drow("이미지 위치", dseg("s.lay", [["", "오른쪽"], ["left", "왼쪽"], ["top", "위"], ["bottom", "아래"]])));
+      box.appendChild(drow("이미지 꾸미기", dmulti([["s.big", "크게"], ["s.ib", "테두리"], ["s.ir", "둥글게"], ["s.is", "그림자"]])));
+    }
+    var foot = el("div", "dfoot");
+    var rs = el("button", "btn small", "이 탭 초기화");
+    rs.type = "button"; rs.setAttribute("data-dreset", dtab);
+    foot.appendChild(rs);
+    if (dtab === "s") {
+      var ap = el("button", "btn small", "이 디자인을 모든 슬라이드에 적용");
+      ap.type = "button"; ap.setAttribute("data-dall", "1");
+      foot.appendChild(ap);
+    }
+    box.appendChild(foot);
+  }
+  function afterStyle() { save(); renderLive(); renderStrip(); renderDPanel(); renderStatus(); }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var tab = t.closest("[data-tab]");
+    if (tab) { dtab = tab.getAttribute("data-tab"); renderDPanel(); return; }
+    var st = t.closest("[data-st]");
+    if (st) {
+      var path = st.getAttribute("data-st"), raw = st.getAttribute("data-val");
+      var key = path.split(".")[1], num = key === "m" || key === "lh";
+      var v = raw === "" ? undefined : (num ? parseFloat(raw) : raw);
+      var curV = getSt(path);
+      if (v !== undefined && String(curV) === String(v)) v = undefined;
+      setSt(path, v); afterStyle(); return;
+    }
+    var tg = t.closest("[data-tg]");
+    if (tg) { var p2 = tg.getAttribute("data-tg"); setSt(p2, getSt(p2) === true ? undefined : true); afterStyle(); return; }
+    var rs = t.closest("[data-dreset]");
+    if (rs) { var g = rs.getAttribute("data-dreset"); if (cur().st) delete cur().st[g]; afterStyle(); toast("이 탭의 디자인을 초기화했어요"); return; }
+    if (t.closest("[data-dall]")) {
+      var src = JSON.stringify(cur().st || {});
+      state.slides.forEach(function (x) { x.st = JSON.parse(src); });
+      afterStyle(); toast("모든 슬라이드에 같은 디자인을 적용했어요"); return;
+    }
+  });
+
   function renderStatus() {
     var sl = cur();
     var chips = $("chips");
@@ -854,12 +1061,9 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       ["제목 입력(선택)", sl.title.trim().length > 0],
       ["본문 입력(선택)", sl.body.trim().length > 0],
       ["이미지 업로드(선택)", sl.images.length > 0],
-      ["디자인 요청(선택)", anyDesign(sl)]
+      ["디자인 편집(선택)", anyDesign(sl)]
     ].forEach(function (c) { chips.appendChild(el("span", "chip" + (c[1] ? " ok" : ""), c[0])); });
 
-    showApplied("designApplied", sl.design, parseDesign(sl.design).labels);
-    showApplied("app_td", sl.td, parseField(sl.td, "title").labels);
-    showApplied("app_bd", sl.bd, parseField(sl.bd, "body").labels);
     var total = state.slides.length, hasContent = state.slides.some(sDone);
     var conds = [["조 선택", !!state.team], ["슬라이드 내용 1장 이상", hasContent]];
     var met = conds.filter(function (c) { return c[1]; }).length;
@@ -889,7 +1093,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   function renderEdit(full) {
     renderTracks();
     if (full) fillFields();
-    renderStrip(full); renderLive(); renderStatus();
+    renderStrip(full); renderLive(); renderStatus(); renderDPanel();
   }
 
   function select(i) {
@@ -986,10 +1190,10 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       var it = el("div", "item");
       it.appendChild(el("div", "lab", "슬라이드 " + (i + 1)));
       it.appendChild(makeSlide(sl, i + 1, true));
-      if (anyDesign(sl)) {
+      var notes = [["디자인 메모", sl.memo], ["제목 디자인", sl.td], ["본문 디자인", sl.bd], ["기타 디자인", sl.design]].filter(function (x) { return x[1].trim(); });
+      if (notes.length) {
         var dn = el("div", "dnote");
-        [["제목 디자인", sl.td], ["본문 디자인", sl.bd], ["기타 디자인", sl.design]].forEach(function (x) {
-          if (!x[1].trim()) return;
+        notes.forEach(function (x) {
           var row = el("div");
           row.appendChild(el("b", "", x[0]));
           row.appendChild(document.createTextNode(x[1].trim()));
@@ -1344,7 +1548,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     });
   }
   async function sharePayload(level) {
-    var o = { v: 4, tr: state.track, tm: state.team, mb: state.members, d: state.shownDate || todayStr(), s: [] };
+    var o = { v: 5, tr: state.track, tm: state.team, mb: state.members, d: state.shownDate || todayStr(), s: [] };
     for (var i = 0; i < state.slides.length; i++) {
       var sl = state.slides[i], imgs = [];
       if (level) {
@@ -1355,7 +1559,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
           } catch (e) {}
         }
       }
-      o.s.push([sl.title, sl.body, sl.design, imgs, sl.td, sl.bd]);
+      o.s.push([sl.title, sl.body, sl.memo, imgs, styleEmpty(sl.st) ? 0 : sl.st, sl.lg ? [sl.design, sl.td, sl.bd] : 0]);
     }
     return o;
   }
@@ -1438,7 +1642,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     $("paper").hidden = true;
     var guard = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 4000); });
     Promise.race([unpackPayload(tok), guard]).then(function (o) {
-      if (!o || (o.v !== 3 && o.v !== 4) || !Array.isArray(o.s) || !o.s.length) {
+      if (!o || (o.v !== 3 && o.v !== 4 && o.v !== 5) || !Array.isArray(o.s) || !o.s.length) {
         $("bannerH").textContent = "이전 버전에서 만든 링크예요";
         $("bannerP").textContent = "항목이 바뀌어서 이 링크는 열 수 없어요. 링크를 만든 사람에게 새 링크를 받아 주세요.";
         $("btnPresent").hidden = true;
@@ -1453,7 +1657,12 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         if (Array.isArray(a[3])) a[3].slice(0, MAX_IMG).forEach(function (x) {
           if (Array.isArray(x) && typeof x[0] === "string" && /^[A-Za-z0-9+\/=]+$/.test(x[0])) imgs.push({ src: JPG_PREFIX + x[0], cap: String(x[1] || "") });
         });
-        return { id: uid(), title: String(a[0] || ""), body: String(a[1] || ""), design: String(a[2] || ""), td: String(a[4] || ""), bd: String(a[5] || ""), images: imgs };
+        var sl = { id: uid(), title: String(a[0] || ""), body: String(a[1] || ""), memo: "", st: {}, lg: false, design: "", td: "", bd: "", images: imgs };
+        if (o.v === 5) {
+          sl.memo = String(a[2] || ""); sl.st = cleanStyle(a[4]);
+          if (Array.isArray(a[5])) { sl.lg = true; sl.design = String(a[5][0] || ""); sl.td = String(a[5][1] || ""); sl.bd = String(a[5][2] || ""); }
+        } else { sl.lg = true; sl.design = String(a[2] || ""); sl.td = String(a[4] || ""); sl.bd = String(a[5] || ""); }
+        return sl;
       });
       var nImg = totalImages();
       $("bannerH").textContent = "공유받은 슬라이드 덱";
