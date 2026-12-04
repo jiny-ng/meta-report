@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>META 리포트 빌더</title>
+<title>현대모비스 신입 META Challenge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -65,7 +65,12 @@ h1, h2, h3, h4, p { margin: 0; text-wrap: balance; }
 .logo-mark svg { width: 20px; height: 20px; }
 .logo b { font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: -.01em; display: block; line-height: 1.2; }
 .logo small { color: var(--muted); font-size: 12px; display: block; line-height: 1.2; }
-.prog { margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.prog { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 0; }
+.prog-row { display: flex; align-items: center; gap: 10px; }
+.conds { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; font-size: 11.5px; color: var(--muted); }
+.conds span::before { content: "○ "; }
+.conds span.ok { color: var(--ok); font-weight: 700; }
+.conds span.ok::before { content: "✓ "; }
 .prog-text { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .prog-bar { width: 110px; height: 8px; border-radius: 99px; background: var(--sky); overflow: hidden; }
 .prog-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand), var(--track-c)); border-radius: 99px; transition: width .3s; }
@@ -89,6 +94,7 @@ body[data-view="shared"] #viewEdit, body[data-view="shared"] .genbar, body[data-
 .btn:disabled:hover { border-color: var(--line); }
 .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 700; }
 .btn.primary:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+.btn.primary:disabled, .btn.primary:disabled:hover { background: var(--line); border-color: var(--line); color: var(--muted); opacity: 1; cursor: not-allowed; }
 .btn.small { min-height: 36px; padding: 4px 12px; font-size: 13px; }
 .btn.danger-armed { border-color: var(--warn); color: var(--warn); }
 
@@ -137,21 +143,49 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 .thumb input[type="text"] { border: 0; border-top: 1px solid var(--line); border-radius: 0; font-size: 12px; padding: 7px 8px; background: var(--surface); }
 
 /* ---------- 슬라이드 (16:9) ---------- */
-.sl { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #fff; color: #0B1F44; border: 1px solid #D5E1F5; border-radius: 6px; overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; --fit: 1; }
-.sl-bar { flex: none; height: 1.2cqw; background: linear-gradient(90deg, #0B3D91, #1D5FE0); }
+.sl { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--sl-bg); color: var(--sl-ink); border: 1px solid #D5E1F5; border-radius: 6px; overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; --fit: 1; --sl-bg: #fff; --sl-ink: #0B1F44; --sl-muted: #5A6B8C; --sl-ph: #8A98B5; --sl-imgbg: #F2F6FD; --a1: #0B3D91; --a2: #1D5FE0; --sl-title: #0B3D91; --tm: 1; --bm: 1; }
+.sl.th-green { --a1: #0A6B4B; --a2: #12A06B; --sl-title: #0A6B4B; }
+.sl.th-purple { --a1: #3B2FA5; --a2: #6A5CE0; --sl-title: #3B2FA5; }
+.sl.th-red { --a1: #A3202B; --a2: #E04353; --sl-title: #A3202B; }
+.sl.th-orange { --a1: #B45309; --a2: #F59E0B; --sl-title: #B45309; }
+.sl.th-teal { --a1: #0B6E83; --a2: #18A9C7; --sl-title: #0B6E83; }
+.sl.th-gray { --a1: #2F3B52; --a2: #6B7A99; --sl-title: #2F3B52; }
+.sl.dark { --sl-bg: #0B1F44; --sl-ink: #F2F6FF; --sl-muted: #A9BEE6; --sl-ph: #7E92BA; --sl-imgbg: rgba(255,255,255,.08); --sl-title: #FFFFFF; border-color: #0B1F44; }
+.sl.dark.th-blue, .sl.dark:not([class*="th-"]) { --a1: #1D5FE0; --a2: #5C9DFF; }
+.sl.dark.th-green { --a1: #12A06B; --a2: #4FD6A0; }
+.sl.dark.th-purple { --a1: #6A5CE0; --a2: #A79DFF; }
+.sl.dark.th-red { --a1: #E04353; --a2: #FF8A95; }
+.sl.dark.th-orange { --a1: #F59E0B; --a2: #FFC966; }
+.sl.dark.th-teal { --a1: #18A9C7; --a2: #6FD8EE; }
+.sl.dark.th-gray { --a1: #6B7A99; --a2: #A9B6D1; }
+.sl-bar { flex: none; height: 1.2cqw; background: linear-gradient(90deg, var(--a1), var(--a2)); }
 .sl-in { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 3.2cqw 4.2cqw 0; }
-.sl-t { font-family: var(--display); font-weight: 700; font-size: calc(4.4cqw * var(--fs, 1)); line-height: 1.3; letter-spacing: -.01em; color: #0B3D91; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; flex: none; }
+.sl-t { font-family: var(--display); font-weight: 700; font-size: calc(4.4cqw * var(--fs, 1) * var(--tm, 1)); line-height: 1.3; letter-spacing: -.01em; color: var(--sl-title); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; flex: none; }
 .sl-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 3cqw; margin-top: 2.6cqw; padding-bottom: 1cqw; }
 .sl-main.two { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-.sl-b { min-height: 0; overflow: hidden; font-size: calc(2.7cqw * var(--fit, 1) * var(--fs, 1)); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-.sl .ph { color: #8A98B5; }
+.sl.lay-left .sl-main.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.sl.lay-left .sl-main.two .sl-pics { order: -1; }
+.sl.lay-big .sl-main.two { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.sl.lay-big.lay-left .sl-main.two { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.sl.lay-top .sl-main.two, .sl.lay-bottom .sl-main.two { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+.sl.lay-top .sl-main.two .sl-pics { order: -1; }
+.sl-b { min-height: 0; overflow: hidden; font-size: calc(2.7cqw * var(--fit, 1) * var(--fs, 1) * var(--bm, 1)); line-height: var(--lh, 1.6); color: var(--sl-body, inherit); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sl.b-bold .sl-b { font-weight: 700; }
+.sl.al-center .sl-t, .sl.al-center .sl-b { text-align: center; }
+.sl.al-right .sl-t, .sl.al-right .sl-b { text-align: right; }
+.sl.ta-center .sl-t { text-align: center; } .sl.ta-right .sl-t { text-align: right; } .sl.ta-left .sl-t { text-align: left; }
+.sl.ba-center .sl-b { text-align: center; } .sl.ba-right .sl-b { text-align: right; } .sl.ba-left .sl-b { text-align: left; }
+.sl.t-thin .sl-t { font-weight: 500; }
+.sl.img-border .sl-pics img { outline: .3cqw solid var(--a2); outline-offset: -.3cqw; }
+.sl.img-round .sl-pics img { border-radius: 2.4cqw; }
+.sl .ph { color: var(--sl-ph); }
 .sl-pics { min-height: 0; display: grid; gap: 1.5cqw; grid-auto-rows: minmax(0, 1fr); }
 .sl-pics figure { margin: 0; min-height: 0; display: flex; flex-direction: column; gap: .4cqw; }
-.sl-pics img { flex: 1; min-height: 0; width: 100%; object-fit: contain; background: #F2F6FD; border-radius: .8cqw; display: block; }
-.sl-pics figcaption { flex: none; font-size: 1.6cqw; color: #5A6B8C; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sl-f { flex: none; display: flex; justify-content: space-between; gap: 2cqw; font-size: 1.5cqw; color: #5A6B8C; padding: .8cqw 4.2cqw 1.5cqw; }
+.sl-pics img { flex: 1; min-height: 0; width: 100%; object-fit: contain; background: var(--sl-imgbg); border-radius: .8cqw; display: block; }
+.sl-pics figcaption { flex: none; font-size: 1.6cqw; color: var(--sl-muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-f { flex: none; display: flex; justify-content: space-between; gap: 2cqw; font-size: 1.5cqw; color: var(--sl-muted); padding: .8cqw 4.2cqw 1.5cqw; }
 .sl.only-title .sl-in { justify-content: center; padding-bottom: 3cqw; }
-.sl.only-title .sl-t { font-size: calc(6.4cqw * var(--fs, 1)); -webkit-line-clamp: 4; }
+.sl.only-title .sl-t { font-size: calc(6.4cqw * var(--fs, 1) * var(--tm, 1)); -webkit-line-clamp: 4; }
 
 /* 편집 화면 */
 .strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; margin-top: 14px; scroll-snap-type: x proximity; }
@@ -192,6 +226,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 .item .sl { box-shadow: var(--shadow); }
 .dnote { margin-top: 6px; background: var(--sky); border-left: 4px solid var(--brand); border-radius: 6px; padding: 7px 10px; font-size: 13px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .dnote b { color: var(--brand-deep); margin-right: 4px; }
+.dnote div + div { margin-top: 2px; }
+.applied { min-height: 0; }
 
 /* Toast + dialog */
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 99px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: .25s; z-index: 200; max-width: calc(100% - 32px); text-align: center; }
@@ -225,8 +261,13 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   .track { padding: 10px 12px; }
   .two { grid-template-columns: minmax(0, 1fr); }
   .logo small { display: none; }
+  .logo b { font-size: 14px; white-space: nowrap; }
+  .top-in { gap: 8px; padding: 8px 12px; }
+  .prog-row { gap: 8px; }
+  .prog-bar { width: 56px; }
+  .conds { gap: 8px; font-size: 11px; }
+  .logo-mark { display: none; }
   .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .prog-bar { width: 64px; }
   .genbar-msg { font-size: 13px; }
   .pres-top .hide-s { display: none; }
   .tb { width: 108px; }
@@ -242,11 +283,14 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       <div class="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg>
       </div>
-      <div><b>META 리포트 빌더</b><small>슬라이드를 채우면 바로 발표 자료가 됩니다</small></div>
+      <div><b>현대모비스 신입 META Challenge</b><small>슬라이드를 채우면 바로 발표 자료가 됩니다</small></div>
     </div>
     <div class="prog" aria-live="polite">
-      <span class="prog-text" id="progText">0/0 완성</span>
-      <div class="prog-bar" role="progressbar" aria-label="작성 진행률" aria-valuemin="0" aria-valuemax="1" id="progBar"><i id="progFill"></i></div>
+      <div class="prog-row">
+        <span class="prog-text" id="progText">완성 조건 0/2</span>
+        <div class="prog-bar" role="progressbar" aria-label="완성 조건 충족 현황" aria-valuemin="0" aria-valuemax="2" id="progBar"><i id="progFill"></i></div>
+      </div>
+      <div class="conds" id="conds"></div>
     </div>
   </div>
 </header>
@@ -311,8 +355,18 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       <input type="text" id="f_title" data-f="title" placeholder="이 슬라이드의 제목은 무엇인가요?" autocomplete="off">
     </div>
     <div class="field">
+      <label for="f_td">제목 디자인 요청사항 <span class="opt">(선택)</span></label>
+      <textarea id="f_td" data-f="td" rows="2" placeholder="제목을 어떻게 꾸밀까요? (예: 가운데 정렬, 크게, 초록색)"></textarea>
+      <p class="hint-line applied" id="app_td" aria-live="polite"></p>
+    </div>
+    <div class="field">
       <label for="f_body">본문 <span class="opt">(선택)</span></label>
       <textarea id="f_body" data-f="body" rows="5" placeholder="이 슬라이드에서 전달할 핵심 내용은 무엇인가요?"></textarea>
+    </div>
+    <div class="field">
+      <label for="f_bd">본문 디자인 요청사항 <span class="opt">(선택)</span></label>
+      <textarea id="f_bd" data-f="bd" rows="2" placeholder="본문을 어떻게 꾸밀까요? (예: 글머리 기호, 글자 크게, 굵게, 가운데 정렬)"></textarea>
+      <p class="hint-line applied" id="app_bd" aria-live="polite"></p>
     </div>
     <div class="attach">
       <div class="attach-row">
@@ -323,8 +377,9 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       <div class="thumbs" id="thumbsCur"></div>
     </div>
     <div class="field">
-      <label for="f_design">디자인 요청사항 <span class="opt">(선택)</span></label>
-      <textarea id="f_design" data-f="design" rows="3" placeholder="어떤 디자인(배치, 색, 강조할 부분)을 원하나요?"></textarea>
+      <label for="f_design">기타 디자인 요청사항 <span class="opt">(선택)</span></label>
+      <textarea id="f_design" data-f="design" rows="3" placeholder="배경이나 이미지는 어떻게 꾸밀까요? (예: 어두운 배경, 이미지 왼쪽에 크게)"></textarea>
+      <p class="hint-line applied" id="designApplied" aria-live="polite"></p>
     </div>
     <div class="chips" id="chips"></div>
     <div class="live">
@@ -337,7 +392,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     <p class="sub" style="flex:1 1 220px;margin:0">처음부터 다시 쓰려면 입력과 이미지를 모두 비울 수 있어요.</p>
     <button class="btn small" id="btnClear" type="button">모두 비우기</button>
   </div>
-  <p class="hint-line" style="text-align:center">버전 2.2 · META Challenge</p>
+  <p class="hint-line" style="text-align:center">버전 2.9</p>
 </main>
 
 <!-- 덱 모아보기 화면 -->
@@ -350,11 +405,10 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     <button class="btn primary" type="button" id="btnPresent">발표자 모드 시작</button>
     <button class="btn" type="button" id="btnShare">공유 링크 만들기</button>
     <button class="btn" type="button" id="btnFile">이미지 포함 파일 저장</button>
-    <button class="btn" type="button" id="btnCopy">텍스트 복사</button>
     <button class="btn" type="button" id="btnBack">수정하러 가기</button>
     <button class="btn" type="button" id="btnMake" hidden>나도 덱 만들기</button>
   </div>
-  <p class="hint-line" id="shareNote">공유 링크에는 텍스트와 디자인 요청사항만 담겨요. 링크를 아는 사람은 누구나 내용을 볼 수 있으니 사내 비공개 정보는 넣지 마세요. 이미지는 "이미지 포함 파일 저장"으로 따로 전달하세요.</p>
+  <p class="hint-line" id="shareNote">공유 링크에는 텍스트, 디자인 요청사항, 작게 줄인 이미지가 담겨요. 링크가 짧으면 is.gd(외부 단축 서비스)로 자동 단축하는데, 이때 내용이 그 서비스에 전달돼요. 링크를 아는 사람은 누구나 내용을 볼 수 있으니 사내 비공개 정보는 넣지 마세요. 원본 화질은 "이미지 포함 파일 저장"으로 전달하세요.</p>
 
   <div id="paper">
     <div class="deckhead">
@@ -370,7 +424,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   <div class="genbar-in">
     <p class="genbar-msg" id="genMsg"></p>
     <button class="btn" type="button" id="btnPreview">발표 미리보기</button>
-    <button class="btn primary" type="button" id="btnGen" hidden>덱 완성하기</button>
+    <button class="btn primary" type="button" id="btnGen" disabled>발표자료 완성하기</button>
   </div>
 </div>
 
@@ -428,10 +482,11 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     return e;
   }
   function uid() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function newSlide(title) { return { id: uid(), title: title || "", body: "", design: "", images: [] }; }
+  function newSlide(title) { return { id: uid(), title: title || "", body: "", td: "", bd: "", design: "", images: [] }; }
   function seedSlides() { return [newSlide("")]; }
   function cur() { return state.slides[state.sel]; }
-  function sDone(sl) { return sl.title.trim().length > 0 || sl.body.trim().length > 0 || sl.images.length > 0 || sl.design.trim().length > 0; }
+  function anyDesign(sl) { return (sl.td + sl.bd + sl.design).trim().length > 0; }
+  function sDone(sl) { return sl.title.trim().length > 0 || sl.body.trim().length > 0 || sl.images.length > 0 || anyDesign(sl); }
 
   function load() {
     try {
@@ -446,6 +501,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
               id: typeof x.id === "string" ? x.id : uid(),
               title: typeof x.title === "string" ? x.title : "",
               body: typeof x.body === "string" ? x.body : "",
+              td: typeof x.td === "string" ? x.td : "",
+              bd: typeof x.bd === "string" ? x.bd : "",
               design: typeof x.design === "string" ? x.design : "",
               images: Array.isArray(x.images) ? x.images.filter(function (i) { return i && typeof i.src === "string"; }).slice(0, MAX_IMG) : []
             };
@@ -454,7 +511,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         if (typeof s.sel === "number") state.sel = s.sel;
         /* 이전 버전의 예시 제목만 들어 있고 비어 있는 슬라이드는 비운다 */
         state.slides.forEach(function (x) {
-          if (SEED.indexOf(x.title) >= 0 && !x.body.trim() && !x.design.trim() && !x.images.length) x.title = "";
+          if (SEED.indexOf(x.title) >= 0 && !x.body.trim() && !anyDesign(x) && !x.images.length) x.title = "";
         });
       }
     } catch (e) {}
@@ -474,6 +531,87 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     }
   }
 
+  /* ---------- 디자인 요청사항 → 슬라이드 스타일 (키워드 인식) ---------- */
+  function parseDesign(text) {
+    var t = (text || "").toLowerCase(), d = { cls: [], tm: 1, bm: 1, bullets: false, labels: [] };
+    function has(re) { return re.test(t); }
+    function add(cls, label) { if (cls) d.cls.push(cls); d.labels.push(label); }
+    var themes = [
+      [/초록|녹색|그린|green/, "th-green", "초록 테마"], [/보라|보랏|퍼플|purple/, "th-purple", "보라 테마"],
+      [/빨강|빨간|레드|red/, "th-red", "빨강 테마"], [/주황|오렌지|orange/, "th-orange", "주황 테마"],
+      [/청록|하늘|시안|teal|cyan/, "th-teal", "청록 테마"], [/회색|그레이|gray|grey|무채/, "th-gray", "회색 테마"],
+      [/파랑|파란|블루|남색|네이비|blue/, "th-blue", "파랑 테마"]
+    ];
+    for (var i = 0; i < themes.length; i++) { if (has(themes[i][0])) { add(themes[i][1], themes[i][2]); break; } }
+    if (has(/다크|어둡|어두운|검정|검은|까만|야간|dark|black/)) add("dark", "어두운 배경");
+    if (has(/(이미지|사진)[을를은는이가에도]?\s*(왼쪽|좌측)|(왼쪽|좌측)에?\s*(이미지|사진)/)) add("lay-left", "이미지 왼쪽");
+    else if (has(/(이미지|사진)[을를은는이가에도]?\s*(위쪽|상단|위에|맨\s?위)|(위쪽|상단|위에)\s*(이미지|사진)/)) add("lay-top", "이미지 위");
+    else if (has(/(이미지|사진)[을를은는이가에도]?\s*(아래쪽|하단|아래에|밑에)|(아래쪽|하단|아래에|밑에)\s*(이미지|사진)/)) add("lay-bottom", "이미지 아래");
+    else if (has(/(이미지|사진)[을를은는이가에도]?\s*(오른쪽|우측)|(오른쪽|우측)에?\s*(이미지|사진)/)) d.labels.push("이미지 오른쪽");
+    if (has(/(이미지|사진).{0,6}(크게|확대|꽉|가득|전체)/)) add("lay-big", "이미지 크게");
+    if (has(/(오른쪽|우측)\s*정렬/)) add("al-right", "오른쪽 정렬");
+    else if (has(/가운데|중앙|센터|center/)) add("al-center", "가운데 정렬");
+    if (has(/제목.{0,6}(크게|키워|키우|확대)/)) { d.tm = 1.25; d.labels.push("제목 크게"); }
+    else if (has(/제목.{0,6}(작게|줄여|축소)/)) { d.tm = 0.8; d.labels.push("제목 작게"); }
+    if (has(/(본문|글자|글씨|텍스트|내용).{0,6}(크게|키워|키우|확대)/)) { d.bm = 1.2; d.labels.push("글자 크게"); }
+    else if (has(/(본문|글자|글씨|텍스트|내용).{0,6}(작게|줄여|축소)/)) { d.bm = 0.85; d.labels.push("글자 작게"); }
+    if (has(/굵게|볼드|bold|강조/)) add("b-bold", "본문 굵게");
+    if (has(/글머리|불릿|bullet|목록/)) { d.bullets = true; d.labels.push("글머리 기호"); }
+    if (d.cls.indexOf("dark") < 0) {
+      var bgs = [[/연한\s?(파랑|파란|하늘)/, "#E3EDFF", "배경 연한 파랑"], [/연한\s?회색/, "#EEF1F6", "배경 연한 회색"],
+        [/연한\s?(노랑|노란)|크림|베이지/, "#FFF7DB", "배경 연한 노랑"], [/연한\s?(초록|녹색)/, "#E3F6EC", "배경 연한 초록"],
+        [/연한\s?(분홍|핑크)/, "#FDE7EF", "배경 연한 분홍"], [/연한\s?보라/, "#ECE9FF", "배경 연한 보라"]];
+      for (var k = 0; k < bgs.length; k++) { if (has(bgs[k][0]) && has(/배경/)) { d.bg = bgs[k][1]; d.labels.push(bgs[k][2]); break; } }
+    }
+    if (has(/(이미지|사진).{0,6}(테두리|윤곽)/)) add("img-border", "이미지 테두리");
+    if (has(/(이미지|사진).{0,6}(둥글|둥근|라운드)/)) add("img-round", "이미지 둥글게");
+    return d;
+  }
+  var COLORS = [
+    [/초록|녹색|그린|green/, "#0A6B4B", "초록색"], [/보라|보랏|퍼플|purple/, "#3B2FA5", "보라색"],
+    [/빨강|빨간|레드|red/, "#C62836", "빨간색"], [/주황|오렌지|orange/, "#C2570C", "주황색"],
+    [/청록|하늘|시안|teal|cyan/, "#0B7F96", "청록색"], [/회색|그레이|gray|grey/, "#4B5878", "회색"],
+    [/파랑|파란|블루|남색|네이비|blue/, "#1D5FE0", "파란색"], [/검정|검은|까만|black/, "#111827", "검정색"],
+    [/흰색|하양|하얀|white/, "#FFFFFF", "흰색"]
+  ];
+  /* 제목·본문 칸 전용 요청 해석 (kind: "title" | "body") */
+  function parseField(text, kind) {
+    var t = (text || "").toLowerCase(), d = { labels: [], mult: 1, align: "", color: "", bold: false, thin: false, bullets: false, numbered: false, lh: 0 };
+    function has(re) { return re.test(t); }
+    for (var i = 0; i < COLORS.length; i++) { if (has(COLORS[i][0])) { d.color = COLORS[i][1]; d.labels.push(COLORS[i][2]); break; } }
+    var big = kind === "title" ? 1.25 : 1.2, small = kind === "title" ? 0.8 : 0.85;
+    if (has(/크게|크고|키워|키우|확대/)) { d.mult = big; d.labels.push("크게"); }
+    else if (has(/작게|작고|줄여|축소/)) { d.mult = small; d.labels.push("작게"); }
+    if (has(/(오른쪽|우측)/)) { d.align = "right"; d.labels.push("오른쪽 정렬"); }
+    else if (has(/가운데|중앙|센터|center/)) { d.align = "center"; d.labels.push("가운데 정렬"); }
+    else if (has(/왼쪽|좌측/)) { d.align = "left"; d.labels.push("왼쪽 정렬"); }
+    if (kind === "title" && has(/얇게|가늘게/)) { d.thin = true; d.labels.push("얇게"); }
+    if (kind === "body") {
+      if (has(/굵게|볼드|bold|강조/)) { d.bold = true; d.labels.push("굵게"); }
+      if (has(/번호/)) { d.numbered = true; d.labels.push("번호 목록"); }
+      else if (has(/글머리|불릿|bullet/)) { d.bullets = true; d.labels.push("글머리 기호"); }
+      if (has(/줄\s?간격.{0,4}(넓|크|여유)|넉넉/)) { d.lh = 1.95; d.labels.push("줄 간격 넓게"); }
+      else if (has(/줄\s?간격.{0,4}(좁|촘촘)|촘촘/)) { d.lh = 1.35; d.labels.push("줄 간격 좁게"); }
+    }
+    return d;
+  }
+  function numberize(text) {
+    var n = 0;
+    return text.split("\n").map(function (l) {
+      var x = l.trim();
+      if (!x) return "";
+      n++;
+      return n + ". " + x.replace(/^([-*•]|\d+[.)])\s+/, "");
+    }).join("\n");
+  }
+  function bulletize(text) {
+    return text.split("\n").map(function (l) {
+      var x = l.trim();
+      if (!x) return "";
+      return /^[-*•]\s+/.test(x) ? x.replace(/^[-*•]\s+/, "• ") : "• " + x;
+    }).join("\n");
+  }
+
   /* ---------- 슬라이드 그리기 ---------- */
   function footText() {
     var tr = TRACKS[state.track];
@@ -481,14 +619,32 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   }
   function makeSlide(sl, n, withFoot, ph) {
     var hasBody = sl.body.trim().length > 0, hasImg = sl.images.length > 0;
-    var r = el("div", "sl" + (!hasBody && !hasImg ? " only-title" : ""));
+    var dz = parseDesign(sl.design);
+    var r = el("div", "sl" + (!hasBody && !hasImg ? " only-title" : "") + (dz.cls.length ? " " + dz.cls.join(" ") : ""));
+    var tdz = parseField(sl.td, "title"), bdz = parseField(sl.bd, "body");
+    var tm = tdz.mult !== 1 ? tdz.mult : dz.tm, bm = bdz.mult !== 1 ? bdz.mult : dz.bm;
+    if (tm !== 1) r.style.setProperty("--tm", String(tm));
+    if (bm !== 1) r.style.setProperty("--bm", String(bm));
+    if (dz.bg) { r.style.setProperty("--sl-bg", dz.bg); r.style.setProperty("--sl-imgbg", "#FFFFFF"); }
+    if (tdz.color) r.style.setProperty("--sl-title", tdz.color);
+    if (bdz.color) r.style.setProperty("--sl-body", bdz.color);
+    if (bdz.lh) r.style.setProperty("--lh", String(bdz.lh));
+    if (tdz.align) r.classList.add("ta-" + tdz.align);
+    if (bdz.align) r.classList.add("ba-" + bdz.align);
+    if (tdz.thin) r.classList.add("t-thin");
+    if (bdz.bold) r.classList.add("b-bold");
     r.appendChild(el("div", "sl-bar"));
     var inn = el("div", "sl-in");
     var title = sl.title.trim();
     if (title || ph) inn.appendChild(el("div", "sl-t" + (title ? "" : " ph"), title || "제목을 입력하세요"));
     if (hasBody || hasImg) {
       var main = el("div", "sl-main" + (hasBody && hasImg ? " two" : ""));
-      if (hasBody) main.appendChild(el("div", "sl-b", sl.body.trim()));
+      if (hasBody) {
+        var bt = sl.body.trim();
+        if (bdz.numbered) bt = numberize(bt);
+        else if (bdz.bullets || dz.bullets) bt = bulletize(bt);
+        main.appendChild(el("div", "sl-b", bt));
+      }
       if (hasImg) {
         var pics = el("div", "sl-pics");
         pics.style.gridTemplateColumns = "repeat(" + (sl.images.length > 1 ? 2 : 1) + ", minmax(0, 1fr))";
@@ -574,7 +730,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     $("f_title").value = sl.title;
     $("f_body").value = sl.body;
     $("f_design").value = sl.design;
-    autosize($("f_body")); autosize($("f_design"));
+    $("f_td").value = sl.td; $("f_bd").value = sl.bd;
+    autosize($("f_body")); autosize($("f_design")); autosize($("f_td")); autosize($("f_bd"));
     $("team").value = state.team;
     $("members").value = state.members;
     renderThumbs();
@@ -595,6 +752,11 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       box.appendChild(d);
     });
   }
+  function showApplied(id, text, labels) {
+    var n = $(id);
+    n.textContent = text.trim() ? (labels.length ? "적용됨: " + labels.join(" · ") : "슬라이드에 바로 적용되는 표현이 없어서 메모로만 남아요. 입력창의 예시를 참고해 보세요.") : "";
+    n.style.color = labels.length ? "var(--ok)" : "";
+  }
   function renderStatus() {
     var sl = cur();
     var chips = $("chips");
@@ -603,21 +765,28 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       ["제목 입력(선택)", sl.title.trim().length > 0],
       ["본문 입력(선택)", sl.body.trim().length > 0],
       ["이미지 업로드(선택)", sl.images.length > 0],
-      ["디자인 요청(선택)", sl.design.trim().length > 0]
+      ["디자인 요청(선택)", anyDesign(sl)]
     ].forEach(function (c) { chips.appendChild(el("span", "chip" + (c[1] ? " ok" : ""), c[0])); });
 
-    var total = state.slides.length, done = state.slides.filter(sDone).length;
-    $("progText").textContent = done + "/" + total + " 완성";
-    $("progFill").style.width = (done / total * 100) + "%";
-    $("progBar").setAttribute("aria-valuemax", String(total));
-    $("progBar").setAttribute("aria-valuenow", String(done));
+    showApplied("designApplied", sl.design, parseDesign(sl.design).labels);
+    showApplied("app_td", sl.td, parseField(sl.td, "title").labels);
+    showApplied("app_bd", sl.bd, parseField(sl.bd, "body").labels);
+    var total = state.slides.length, hasContent = state.slides.some(sDone);
+    var conds = [["조 선택", !!state.team], ["슬라이드 내용 1장 이상", hasContent]];
+    var met = conds.filter(function (c) { return c[1]; }).length;
+    var cb = $("conds");
+    cb.innerHTML = "";
+    conds.forEach(function (c) { cb.appendChild(el("span", c[1] ? "ok" : "", c[0])); });
+    $("progText").textContent = "완성 조건 " + met + "/" + conds.length;
+    $("progFill").style.width = (met / conds.length * 100) + "%";
+    $("progBar").setAttribute("aria-valuenow", String(met));
 
     var ready = isReady();
-    $("btnGen").hidden = !ready;
+    $("btnGen").disabled = !ready;
     var msg = $("genMsg");
-    if (ready) msg.innerHTML = "<b>덱을 완성할 수 있어요.</b> 완성하기를 눌러 볼까요?";
-    else if (done > 0) msg.textContent = "위에서 조를 선택하면 덱을 완성할 수 있어요.";
-    else msg.textContent = "슬라이드에 내용을 한 가지라도 적고 조를 선택하면 덱을 완성할 수 있어요.";
+    if (ready) msg.innerHTML = "<b>완성 조건을 모두 채웠어요.</b> 발표자료를 완성해 볼까요?";
+    else if (hasContent) msg.textContent = "위에서 조를 선택하면 발표자료를 완성할 수 있어요.";
+    else msg.textContent = "슬라이드에 내용을 한 가지라도 적고 조를 선택하면 발표자료를 완성할 수 있어요.";
     $("btnLeft").disabled = state.sel === 0;
     $("btnRight").disabled = state.sel === state.slides.length - 1;
     $("btnDel").disabled = total <= 1;
@@ -641,37 +810,69 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   }
 
   /* ---------- 이미지 ---------- */
-  function resizeToDataUrl(file) {
+  /* 이미지를 읽는 방법을 차례로 시도한다: createImageBitmap → FileReader(data URL) → blob URL.
+     (일부 화면에서는 blob 주소 이미지가 막혀 있어 첫 방법이 가장 안전하다) */
+  function loadImg(url) {
     return new Promise(function (resolve, reject) {
-      var url = URL.createObjectURL(file);
       var im = new Image();
-      im.onload = function () {
-        var max = 1280, w = im.naturalWidth, h = im.naturalHeight;
-        var r = Math.min(1, max / Math.max(w, h));
-        var cw = Math.max(1, Math.round(w * r)), ch = Math.max(1, Math.round(h * r));
-        var cv = document.createElement("canvas");
-        cv.width = cw; cv.height = ch;
-        var cx = cv.getContext("2d");
-        cx.fillStyle = "#fff"; cx.fillRect(0, 0, cw, ch);
-        cx.drawImage(im, 0, 0, cw, ch);
-        URL.revokeObjectURL(url);
-        try { resolve(cv.toDataURL("image/jpeg", 0.82)); } catch (e) { reject(e); }
-      };
-      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error("load")); };
+      im.onload = function () { resolve(im); };
+      im.onerror = function () { reject(new Error("load")); };
       im.src = url;
     });
   }
+  function readDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result)); };
+      fr.onerror = function () { reject(new Error("read")); };
+      fr.readAsDataURL(file);
+    });
+  }
+  function decodeImage(file) {
+    var viaBitmap = typeof createImageBitmap === "function"
+      ? createImageBitmap(file).then(function (bm) { return { src: bm, w: bm.width, h: bm.height }; }).catch(function () { return null; })
+      : Promise.resolve(null);
+    return viaBitmap.then(function (r) {
+      if (r) return r;
+      return readDataUrl(file).then(loadImg).then(function (im) { return { src: im, w: im.naturalWidth, h: im.naturalHeight }; })
+        .catch(function () {
+          var u = URL.createObjectURL(file);
+          return loadImg(u).then(function (im) { return { src: im, w: im.naturalWidth, h: im.naturalHeight }; })
+            .then(function (r2) { setTimeout(function () { URL.revokeObjectURL(u); }, 1000); return r2; },
+                  function (err) { URL.revokeObjectURL(u); throw err; });
+        });
+    });
+  }
+  function resizeToDataUrl(file) {
+    return decodeImage(file).then(function (d) {
+      var max = 1280, w = d.w, h = d.h;
+      if (!w || !h) throw new Error("size");
+      var r = Math.min(1, max / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * r)), ch = Math.max(1, Math.round(h * r));
+      var cv = document.createElement("canvas");
+      cv.width = cw; cv.height = ch;
+      var cx = cv.getContext("2d");
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, cw, ch);
+      cx.drawImage(d.src, 0, 0, cw, ch);
+      if (d.src.close) { try { d.src.close(); } catch (e) {} }
+      return cv.toDataURL("image/jpeg", 0.82);
+    });
+  }
+  function isHeic(f) { return /heic|heif/i.test(f.type || "") || /\.(heic|heif)$/i.test(f.name || ""); }
   function addFiles(files) {
     var target = cur();
     var room = MAX_IMG - target.images.length;
-    var arr = Array.prototype.slice.call(files).filter(function (f) { return /^image\//.test(f.type); });
+    var arr = Array.prototype.slice.call(files).filter(function (f) { return /^image\//.test(f.type) || isHeic(f) || /\.(jpe?g|png|gif|webp|bmp)$/i.test(f.name || ""); });
     if (!arr.length) { toast("이미지 파일만 업로드할 수 있어요"); return; }
     if (arr.length > room) { toast("한 슬라이드에 최대 " + MAX_IMG + "장까지 넣을 수 있어요"); arr = arr.slice(0, Math.max(room, 0)); }
     if (!arr.length) return;
     Promise.all(arr.map(function (f) { return resizeToDataUrl(f).catch(function () { return null; }); })).then(function (res) {
-      var added = 0;
-      res.forEach(function (src) { if (src) { target.images.push({ src: src, cap: "" }); added++; } });
-      if (added < arr.length) toast("일부 이미지는 읽지 못했어요");
+      var added = 0, heic = false;
+      res.forEach(function (src, i) {
+        if (src) { target.images.push({ src: src, cap: "" }); added++; }
+        else if (isHeic(arr[i])) heic = true;
+      });
+      if (added < arr.length) toast(heic ? "HEIC 사진은 이 기기에서 읽을 수 없어요. JPG나 PNG로 바꾸거나 캡처해서 올려 주세요" : "일부 이미지는 읽지 못했어요. JPG나 PNG 파일인지 확인해 주세요");
       save();
       if (cur() === target) { renderThumbs(); }
       renderStrip(); renderLive(); renderStatus();
@@ -696,10 +897,15 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       var it = el("div", "item");
       it.appendChild(el("div", "lab", "슬라이드 " + (i + 1)));
       it.appendChild(makeSlide(sl, i + 1, true));
-      if (sl.design.trim()) {
+      if (anyDesign(sl)) {
         var dn = el("div", "dnote");
-        dn.appendChild(el("b", "", "디자인 요청"));
-        dn.appendChild(document.createTextNode(sl.design.trim()));
+        [["제목 디자인", sl.td], ["본문 디자인", sl.bd], ["기타 디자인", sl.design]].forEach(function (x) {
+          if (!x[1].trim()) return;
+          var row = el("div");
+          row.appendChild(el("b", "", x[0]));
+          row.appendChild(document.createTextNode(x[1].trim()));
+          dn.appendChild(row);
+        });
         it.appendChild(dn);
       }
       stack.appendChild(it);
@@ -907,7 +1113,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     state.shownDate = "";
     setView("report");
     renderReport(); fitAll($("stack"));
-    toast("덱을 완성했어요");
+    toast("발표자료를 완성했어요");
   });
   $("btnBack").addEventListener("click", function () { setView("edit"); });
 
@@ -929,22 +1135,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     toast("입력을 비웠어요");
   });
 
-  /* ---------- 복사 ---------- */
-  function reportText() {
-    var tr = TRACKS[state.track];
-    var L = [];
-    L.push("[META Challenge 슬라이드 덱] " + tr.name + " 트랙 (" + tr.ko + ")");
-    var who = [state.team, state.members.trim()].filter(Boolean).join(" | ");
-    if (who) L.push(who);
-    state.slides.forEach(function (sl, i) {
-      L.push("");
-      L.push("슬라이드 " + (i + 1) + ". " + (sl.title.trim() || "-"));
-      if (sl.body.trim()) L.push(sl.body.trim());
-      if (sl.images.length) L.push("(이미지 " + sl.images.length + "장 첨부)");
-      if (sl.design.trim()) L.push("[디자인 요청] " + sl.design.trim());
-    });
-    return L.join("\n");
-  }
+  /* ---------- 복사(공유 링크용) ---------- */
   function showDialog(text) {
     var ta = $("dlgText");
     ta.value = text;
@@ -971,7 +1162,6 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     } catch (err) { started = false; }
     if (!started) showDialog(text);
   }
-  $("btnCopy").addEventListener("click", function () { copyText(reportText(), "덱 내용을 복사했어요"); });
 
   /* ---------- 공유 링크 / 파일 저장 ---------- */
   var CANON = "https://jiny-ng.github.io/meta-report/";
@@ -1020,22 +1210,83 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     } else if (kind !== "j.") { throw new Error("bad"); }
     return JSON.parse(new TextDecoder().decode(bytes));
   }
-  function sharePayload() {
-    return {
-      v: 3, tr: state.track, tm: state.team, mb: state.members, d: state.shownDate || todayStr(),
-      s: state.slides.map(function (sl) { return [sl.title, sl.body, sl.design]; })
-    };
+  /* 공유 링크용: 사진을 작게 줄여 링크에 함께 담는다 (링크 길이가 허용 범위에 들 때까지 단계적으로 더 작게) */
+  var LEVELS = [[420, 0.55], [320, 0.45], [240, 0.4], [180, 0.35]];
+  var LINK_TARGET = 20000, SHORTEN_MAX = 12000, JPG_PREFIX = "data:image/jpeg;base64,";
+  function shrink(src, max, q) {
+    return loadImg(src).then(function (im) {
+      var w = im.naturalWidth, h = im.naturalHeight, r = Math.min(1, max / Math.max(w, h));
+      var cv = document.createElement("canvas");
+      cv.width = Math.max(1, Math.round(w * r)); cv.height = Math.max(1, Math.round(h * r));
+      var cx = cv.getContext("2d");
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.drawImage(im, 0, 0, cv.width, cv.height);
+      var out = cv.toDataURL("image/jpeg", q);
+      return out.indexOf(JPG_PREFIX) === 0 ? out.slice(JPG_PREFIX.length) : "";
+    });
+  }
+  async function sharePayload(level) {
+    var o = { v: 4, tr: state.track, tm: state.team, mb: state.members, d: state.shownDate || todayStr(), s: [] };
+    for (var i = 0; i < state.slides.length; i++) {
+      var sl = state.slides[i], imgs = [];
+      if (level) {
+        for (var j = 0; j < sl.images.length; j++) {
+          try {
+            var b = await shrink(sl.images[j].src, level[0], level[1]);
+            if (b) imgs.push([b, sl.images[j].cap || ""]);
+          } catch (e) {}
+        }
+      }
+      o.s.push([sl.title, sl.body, sl.design, imgs, sl.td, sl.bd]);
+    }
+    return o;
+  }
+  async function buildLink(base) {
+    var hasImg = totalImages() > 0, link = "", used = 0, count = 0;
+    var levels = hasImg ? LEVELS : [null];
+    for (var k = 0; k < levels.length; k++) {
+      var o = await sharePayload(levels[k]);
+      link = base + "#r=" + await packPayload(o);
+      used = k;
+      count = 0; o.s.forEach(function (x) { count += x[3].length; });
+      if (link.length <= LINK_TARGET) break;
+    }
+    return { link: link, images: count, level: hasImg ? used : -1 };
+  }
+  async function shorten(url) {
+    if (url.length > SHORTEN_MAX) return null;
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    try {
+      var r = await fetch("https://is.gd/create.php?format=json&url=" + encodeURIComponent(url), ctl ? { signal: ctl.signal } : {});
+      var j = await r.json();
+      if (j && typeof j.shorturl === "string" && /^https:\/\/is\.gd\//.test(j.shorturl)) return j.shorturl;
+    } catch (e) {}
+    finally { clearTimeout(t); }
+    return null;
   }
 
+  var sharing = false;
   $("btnShare").addEventListener("click", async function () {
-    var base = /github\.io$/.test(location.hostname) ? location.href.split("#")[0] : CANON;
-    var tok;
-    try { tok = await packPayload(sharePayload()); }
-    catch (e) { toast("링크를 만들지 못했어요"); return; }
-    var link = base + "#r=" + tok;
-    copyText(link, link.length > 6000
-      ? "링크를 복사했어요. 길이가 길어(" + link.length + "자) 메신저에서 잘리면 텍스트 복사를 이용하세요"
-      : "공유 링크를 복사했어요");
+    if (sharing) return;
+    sharing = true;
+    var btn = this, label = btn.textContent;
+    btn.disabled = true; btn.textContent = "링크 만드는 중…";
+    try {
+      var base = /github\.io$/.test(location.hostname) ? location.href.split("#")[0] : CANON;
+      var res;
+      try { res = await buildLink(base); }
+      catch (e) { toast("링크를 만들지 못했어요"); return; }
+      var short = await shorten(res.link);
+      var parts = [];
+      if (res.images) parts.push("이미지 " + res.images + "장 포함");
+      if (short) { parts.push("짧은 링크를 복사했어요"); copyText(short, parts.join(" · ")); }
+      else {
+        parts.push("링크를 복사했어요 (" + res.link.length + "자)");
+        parts.push(res.link.length > SHORTEN_MAX ? "길어서 단축하지 못했어요" : "단축에 실패했어요");
+        copyText(res.link, parts.join(" · "));
+      }
+    } finally { sharing = false; btn.disabled = false; btn.textContent = label; }
   });
 
   function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -1069,10 +1320,10 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     $("paper").hidden = true;
     var guard = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 4000); });
     Promise.race([unpackPayload(tok), guard]).then(function (o) {
-      if (!o || o.v !== 3 || !Array.isArray(o.s) || !o.s.length) {
+      if (!o || (o.v !== 3 && o.v !== 4) || !Array.isArray(o.s) || !o.s.length) {
         $("bannerH").textContent = "이전 버전에서 만든 링크예요";
         $("bannerP").textContent = "항목이 바뀌어서 이 링크는 열 수 없어요. 링크를 만든 사람에게 새 링크를 받아 주세요.";
-        $("btnPresent").hidden = true; $("btnCopy").hidden = true;
+        $("btnPresent").hidden = true;
         return;
       }
       state.track = TRACKS[o.tr] ? o.tr : "T";
@@ -1080,16 +1331,21 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       state.shownDate = typeof o.d === "string" ? o.d : "";
       state.slides = o.s.slice(0, MAX_SLIDES).map(function (a) {
         a = Array.isArray(a) ? a : [];
-        return { id: uid(), title: String(a[0] || ""), body: String(a[1] || ""), design: String(a[2] || ""), images: [] };
+        var imgs = [];
+        if (Array.isArray(a[3])) a[3].slice(0, MAX_IMG).forEach(function (x) {
+          if (Array.isArray(x) && typeof x[0] === "string" && /^[A-Za-z0-9+\/=]+$/.test(x[0])) imgs.push({ src: JPG_PREFIX + x[0], cap: String(x[1] || "") });
+        });
+        return { id: uid(), title: String(a[0] || ""), body: String(a[1] || ""), design: String(a[2] || ""), td: String(a[4] || ""), bd: String(a[5] || ""), images: imgs };
       });
+      var nImg = totalImages();
       $("bannerH").textContent = "공유받은 슬라이드 덱";
-      $("bannerP").textContent = "이 링크에는 텍스트와 디자인 요청사항만 담겨 있어요. 이미지는 포함되지 않아요. 발표자 모드로 바로 발표할 수 있어요.";
+      $("bannerP").textContent = nImg ? "작게 줄인 이미지 " + nImg + "장이 함께 담겨 있어요. 발표자 모드로 바로 발표할 수 있어요." : "발표자 모드로 바로 발표할 수 있어요.";
       $("paper").hidden = false;
       renderReport(); fitAll($("stack"));
     }).catch(function () {
       $("bannerH").textContent = "링크를 읽을 수 없어요";
       $("bannerP").textContent = "링크가 중간에 잘렸거나 올바르지 않아요. 링크를 만든 사람에게 다시 받아 주세요.";
-      $("btnPresent").hidden = true; $("btnCopy").hidden = true;
+      $("btnPresent").hidden = true;
     });
   }
 
