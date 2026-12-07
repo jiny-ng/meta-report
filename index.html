@@ -419,7 +419,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     <p class="sub" style="flex:1 1 220px;margin:0">처음부터 다시 쓰려면 입력과 이미지를 모두 비울 수 있어요.</p>
     <button class="btn small" id="btnClear" type="button">모두 비우기</button>
   </div>
-  <p class="hint-line" style="text-align:center">버전 4.3</p>
+  <p class="hint-line" style="text-align:center">버전 4.4</p>
 </main>
 
 <!-- 덱 모아보기 화면 -->
@@ -1136,6 +1136,14 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         });
     });
   }
+  /* WebP로 인코딩(미지원 브라우저는 JPEG로 대체) */
+  var WEBP_OK = (function () {
+    try { return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0; } catch (e) { return false; }
+  })();
+  function encodeImg(cv, q) {
+    if (WEBP_OK) { var w = cv.toDataURL("image/webp", q); if (w.indexOf("data:image/webp") === 0) return w; }
+    return cv.toDataURL("image/jpeg", q);
+  }
   function resizeToDataUrl(file) {
     return decodeImage(file).then(function (d) {
       var max = 1280, w = d.w, h = d.h;
@@ -1148,7 +1156,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       cx.fillStyle = "#fff"; cx.fillRect(0, 0, cw, ch);
       cx.drawImage(d.src, 0, 0, cw, ch);
       if (d.src.close) { try { d.src.close(); } catch (e) {} }
-      return cv.toDataURL("image/jpeg", 0.82);
+      return encodeImg(cv, 0.82);
     });
   }
   function isHeic(f) { return /heic|heif/i.test(f.type || "") || /\.(heic|heif)$/i.test(f.name || ""); }
@@ -1543,8 +1551,9 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       var cx = cv.getContext("2d");
       cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
       cx.drawImage(im, 0, 0, cv.width, cv.height);
-      var out = cv.toDataURL("image/jpeg", q);
-      return out.indexOf(JPG_PREFIX) === 0 ? out.slice(JPG_PREFIX.length) : "";
+      var out = encodeImg(cv, q);
+      var m = /^data:image\/(?:jpeg|webp);base64,/.exec(out);
+      return m ? out.slice(m[0].length) : "";
     });
   }
   async function sharePayload(level) {
@@ -1657,7 +1666,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         a = Array.isArray(a) ? a : [];
         var imgs = [];
         if (Array.isArray(a[3])) a[3].slice(0, MAX_IMG).forEach(function (x) {
-          if (Array.isArray(x) && typeof x[0] === "string" && /^[A-Za-z0-9+\/=]+$/.test(x[0])) imgs.push({ src: JPG_PREFIX + x[0], cap: String(x[1] || "") });
+          if (Array.isArray(x) && typeof x[0] === "string" && /^[A-Za-z0-9+\/=]+$/.test(x[0])) imgs.push({ src: (x[0].indexOf("UklG") === 0 ? "data:image/webp;base64," : JPG_PREFIX) + x[0], cap: String(x[1] || "") });
         });
         var sl = { id: uid(), title: String(a[0] || ""), body: String(a[1] || ""), memo: "", st: {}, lg: false, design: "", td: "", bd: "", images: imgs };
         if (o.v === 5) {
