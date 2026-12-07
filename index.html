@@ -125,6 +125,10 @@ body[data-view="shared"] #viewEdit, body[data-view="shared"] .genbar, body[data-
 .field .opt { font-weight: 400; color: var(--muted); margin-left: 4px; }
 input[type="text"], textarea, select { width: 100%; border: 1.5px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 16px; line-height: 1.55; }
 select { min-height: 46px; appearance: auto; }
+textarea.zoom { position: fixed; left: 8px; right: 8px; width: auto; z-index: 60; max-height: none; min-height: 0; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+#zoomBar { position: fixed; left: 8px; right: 8px; z-index: 61; height: 40px; display: none; align-items: center; justify-content: space-between; padding: 0 6px 0 14px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--brand); font-size: 14px; font-weight: 600; }
+#zoomBar.on { display: flex; }
+#zoomBar button { border: 0; background: var(--brand); color: #fff; border-radius: 8px; padding: 6px 14px; font-weight: 700; font-size: 14px; }
 textarea { resize: none; min-height: 84px; max-height: 320px; overflow-y: auto; }
 input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-color: var(--brand); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -419,7 +423,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     <p class="sub" style="flex:1 1 220px;margin:0">처음부터 다시 쓰려면 입력과 이미지를 모두 비울 수 있어요.</p>
     <button class="btn small" id="btnClear" type="button">모두 비우기</button>
   </div>
-  <p class="hint-line" style="text-align:center">버전 4.4</p>
+  <p class="hint-line" style="text-align:center">버전 4.5</p>
 </main>
 
 <!-- 덱 모아보기 화면 -->
@@ -474,6 +478,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   </div>
 </div>
 
+<div id="zoomBar"><span>본문 입력 중</span><button type="button" id="zoomDone">완료</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <div class="dlg-back" id="dlgBack">
@@ -1339,6 +1344,45 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     clearTimeout(typeTimer);
     typeTimer = setTimeout(function () { if (!isTextField(document.activeElement)) document.body.classList.remove("typing"); }, 120);
   });
+
+
+  /* 모바일: 본문 입력창을 누르면 키보드 위 보이는 영역 전체를 차지하는 고정 입력창으로 바꿔서, 내용을 길게 보면서 쓸 수 있게 한다 */
+  var zoomTa = null, zoomSpacer = null, zoomY = 0;
+  var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  function zoomPlace() {
+    if (!zoomTa || !window.visualViewport) return;
+    var vv = window.visualViewport, top = vv.offsetTop + 4;
+    $("zoomBar").style.top = top + "px";
+    zoomTa.style.top = (top + 46) + "px";
+    zoomTa.style.height = Math.max(120, vv.height - 46 - 12) + "px";
+  }
+  function zoomOn(ta) {
+    if (zoomTa || !COARSE || !window.visualViewport) return;
+    zoomTa = ta; zoomY = window.pageYOffset;
+    zoomSpacer = document.createElement("div");
+    zoomSpacer.style.height = ta.offsetHeight + "px";
+    ta.parentNode.insertBefore(zoomSpacer, ta);
+    ta.classList.add("zoom");
+    $("zoomBar").classList.add("on");
+    zoomPlace();
+    window.visualViewport.addEventListener("resize", zoomPlace);
+    window.visualViewport.addEventListener("scroll", zoomPlace);
+  }
+  function zoomOff() {
+    if (!zoomTa) return;
+    var ta = zoomTa; zoomTa = null;
+    window.visualViewport.removeEventListener("resize", zoomPlace);
+    window.visualViewport.removeEventListener("scroll", zoomPlace);
+    ta.classList.remove("zoom"); ta.style.top = ""; ta.style.height = "";
+    $("zoomBar").classList.remove("on");
+    if (zoomSpacer && zoomSpacer.parentNode) zoomSpacer.parentNode.removeChild(zoomSpacer);
+    zoomSpacer = null;
+    autosize(ta);
+    window.scrollTo(0, zoomY);
+  }
+  $("f_body").addEventListener("focus", function () { zoomOn(this); });
+  $("f_body").addEventListener("blur", zoomOff);
+  $("zoomDone").addEventListener("click", function () { if (zoomTa) zoomTa.blur(); });
 
   /* 글자를 치는 동안에는 화면(DOM)을 건드리지 않고, 잠깐 멈추면 한 번에 갱신한다 (iOS에서 화면이 튀는 것을 막기 위해) */
   var renderTimer = 0;
