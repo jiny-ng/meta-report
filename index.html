@@ -120,16 +120,19 @@ body[data-view="shared"] #viewEdit, body[data-view="shared"] .genbar, body[data-
 .track[data-t="B"][aria-checked="true"] { border-color: var(--track-b); }
 .track-note { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
 
+.roster { display: flex; flex-direction: column; gap: 8px; }
+.roster-head, .roster-row { display: grid; grid-template-columns: 22px 1fr 1fr 40px; gap: 6px; align-items: center; }
+.roster-head { font-size: 12px; color: var(--muted); font-weight: 600; }
+.roster-row .no { font-size: 12px; color: var(--muted); text-align: center; }
+.roster-row input { padding: 9px 10px; min-width: 0; }
+.roster-row .del { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; height: 42px; font-size: 18px; line-height: 1; color: var(--muted); cursor: pointer; padding: 0; }
+.roster-add { align-self: flex-start; margin-top: 8px; font-size: 13px; min-height: 38px; }
 .field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
 .field label, .lbl { font-size: 13px; font-weight: 700; }
 .field .opt { font-weight: 400; color: var(--muted); margin-left: 4px; }
 input[type="text"], textarea, select { width: 100%; border: 1.5px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 16px; line-height: 1.55; }
 select { min-height: 46px; appearance: auto; }
-textarea.zoom { position: fixed; left: 8px; right: 8px; width: auto; z-index: 60; max-height: none; min-height: 0; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
-#zoomBar { position: fixed; left: 8px; right: 8px; z-index: 61; height: 40px; display: none; align-items: center; justify-content: space-between; padding: 0 6px 0 14px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--brand); font-size: 14px; font-weight: 600; }
-#zoomBar.on { display: flex; }
-#zoomBar button { border: 0; background: var(--brand); color: #fff; border-radius: 8px; padding: 6px 14px; font-weight: 700; font-size: 14px; }
-textarea { resize: none; min-height: 84px; max-height: 320px; overflow-y: auto; }
+textarea { resize: none; min-height: 84px; max-height: 600px; overflow-y: auto; }
 input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-color: var(--brand); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
@@ -353,22 +356,21 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         <div class="ltr">B</div><div class="nm">Business<small>비즈니스 트랙</small></div><div class="tg">비즈니스적으로 지금 우리가 새롭게 바라보아야 할 것들</div>
       </button>
     </div>
-    <div class="two">
-      <div class="field">
-        <label for="team">조</label>
-        <select id="team" data-key="team">
-          <option value="">조를 선택하세요</option>
-          <option value="1조">1조</option>
-          <option value="2조">2조</option>
-          <option value="3조">3조</option>
-          <option value="4조">4조</option>
-          <option value="5조">5조</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="members">조원 <span class="opt">(선택)</span></label>
-        <input type="text" id="members" data-key="members" placeholder="이름을 쉼표로 구분" autocomplete="off">
-      </div>
+    <div class="field">
+      <label for="team">조</label>
+      <select id="team" data-key="team">
+        <option value="">조를 선택하세요</option>
+        <option value="1조">1조</option>
+        <option value="2조">2조</option>
+        <option value="3조">3조</option>
+        <option value="4조">4조</option>
+        <option value="5조">5조</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>조원 / 역할 <span class="opt">(선택)</span></label>
+      <div id="roster" class="roster"></div>
+      <button type="button" class="btn roster-add" id="rosterAdd">+ 조원 추가</button>
     </div>
   </div>
 
@@ -423,7 +425,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     <p class="sub" style="flex:1 1 220px;margin:0">처음부터 다시 쓰려면 입력과 이미지를 모두 비울 수 있어요.</p>
     <button class="btn small" id="btnClear" type="button">모두 비우기</button>
   </div>
-  <p class="hint-line" style="text-align:center">버전 4.5</p>
+  <p class="hint-line" style="text-align:center">버전 4.7</p>
 </main>
 
 <!-- 덱 모아보기 화면 -->
@@ -478,7 +480,6 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   </div>
 </div>
 
-<div id="zoomBar"><span>본문 입력 중</span><button type="button" id="zoomDone">완료</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <div class="dlg-back" id="dlgBack">
@@ -503,7 +504,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   var SEED = ["우리 조가 정의한 META 문제", "우리 조가 분석한 근본 원인", "우리 조가 생각해낸 대안"];
 
   var KEY = "meta-report-builder-v5";
-  var state = { track: "T", team: "", members: "", slides: [], sel: 0, shownDate: "" };
+  var state = { track: "T", team: "", members: "", roster: [], slides: [], sel: 0, shownDate: "" };
   var warned = false;
 
   function $(id) { return document.getElementById(id); }
@@ -528,6 +529,9 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
         var s = JSON.parse(raw);
         ["track", "team", "members"].forEach(function (k) { if (typeof s[k] === "string") state[k] = s[k]; });
         if (!TRACKS[state.track]) state.track = "T";
+        if (Array.isArray(s.roster)) state.roster = s.roster.slice(0, MAX_ROSTER).map(function (r) { return { n: String((r && r.n) || ""), r: String((r && r.r) || "") }; });
+        else if (state.members) state.roster = state.members.split(/[,，、]/).map(function (x) { return { n: x.trim(), r: "" }; }).filter(function (r) { return r.n; });
+        if (!state.roster.length || state.members) padRoster();
         if (Array.isArray(s.slides) && s.slides.length) {
           state.slides = s.slides.slice(0, MAX_SLIDES).map(function (x) {
             var o = {
@@ -556,6 +560,33 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     state.sel = Math.max(0, Math.min(state.slides.length - 1, state.sel));
   }
   function totalImages() { var n = 0; state.slides.forEach(function (s) { n += s.images.length; }); return n; }
+  var MAX_ROSTER = 10, DEFAULT_ROWS = 6;
+  function padRoster() { while (state.roster.length < DEFAULT_ROWS) state.roster.push({ n: "", r: "" }); }
+  function memberStr() {
+    return state.roster.map(function (r) {
+      var n = r.n.trim(), ro = r.r.trim();
+      return n && ro ? n + "(" + ro + ")" : (n || ro);
+    }).filter(Boolean).join(", ");
+  }
+  function syncMembers() { state.members = memberStr(); }
+  function renderRoster() {
+    if (!state.roster.length) padRoster();
+    var box = $("roster"); box.innerHTML = "";
+    var head = document.createElement("div"); head.className = "roster-head";
+    head.innerHTML = "<span></span><span>이름</span><span>역할</span><span></span>";
+    box.appendChild(head);
+    state.roster.forEach(function (r, i) {
+      var row = document.createElement("div"); row.className = "roster-row";
+      row.innerHTML = '<span class="no">' + (i + 1) + '</span>' +
+        '<input type="text" data-rn="' + i + '" placeholder="이름" autocomplete="off" aria-label="조원 ' + (i + 1) + ' 이름">' +
+        '<input type="text" data-rr="' + i + '" placeholder="역할" autocomplete="off" aria-label="조원 ' + (i + 1) + ' 역할">' +
+        '<button type="button" class="del" data-rdel="' + i + '" aria-label="조원 ' + (i + 1) + ' 삭제">✕</button>';
+      row.querySelector("[data-rn]").value = r.n;
+      row.querySelector("[data-rr]").value = r.r;
+      box.appendChild(row);
+    });
+    $("rosterAdd").disabled = state.roster.length >= MAX_ROSTER;
+  }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (e) {
@@ -897,7 +928,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   function autosize(e) {
     if (e.tagName !== "TEXTAREA") return;
     e.style.height = "auto";
-    e.style.height = Math.min(320, Math.max(e.scrollHeight + 2, 60)) + "px";
+    e.style.height = Math.min(600, Math.max(e.scrollHeight + 2, 60)) + "px";
   }
   function fillFields() {
     var sl = cur();
@@ -905,7 +936,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     $("f_body").value = sl.body;
     autosize($("f_body"));
     $("team").value = state.team;
-    $("members").value = state.members;
+    renderRoster();
     renderThumbs();
   }
   function renderThumbs() {
@@ -1193,7 +1224,8 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     $("rTrack").textContent = "META Challenge · " + tr.name + " 트랙 (" + tr.ko + ")";
     var meta = [];
     if (state.team) meta.push(state.team);
-    if (state.members.trim()) meta.push(state.members.trim());
+    syncMembers();
+    if (state.members) meta.push(state.members);
     meta.push(state.shownDate || todayStr());
     meta.push("슬라이드 " + state.slides.length + "장");
     $("rMeta").textContent = meta.join("  |  ");
@@ -1346,43 +1378,13 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   });
 
 
-  /* 모바일: 본문 입력창을 누르면 키보드 위 보이는 영역 전체를 차지하는 고정 입력창으로 바꿔서, 내용을 길게 보면서 쓸 수 있게 한다 */
-  var zoomTa = null, zoomSpacer = null, zoomY = 0;
-  var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-  function zoomPlace() {
-    if (!zoomTa || !window.visualViewport) return;
-    var vv = window.visualViewport, top = vv.offsetTop + 4;
-    $("zoomBar").style.top = top + "px";
-    zoomTa.style.top = (top + 46) + "px";
-    zoomTa.style.height = Math.max(120, vv.height - 46 - 12) + "px";
+  /* 입력창은 제자리에 둔 채, 글이 늘어나면 아래로 길어져서 전체 내용이 보이게 한다 (줄어들 때는 건드리지 않아 화면이 튀지 않는다) */
+  function growOnly(t) {
+    if (t.scrollHeight > t.clientHeight + 1) t.style.height = (t.scrollHeight + 4) + "px";
   }
-  function zoomOn(ta) {
-    if (zoomTa || !COARSE || !window.visualViewport) return;
-    zoomTa = ta; zoomY = window.pageYOffset;
-    zoomSpacer = document.createElement("div");
-    zoomSpacer.style.height = ta.offsetHeight + "px";
-    ta.parentNode.insertBefore(zoomSpacer, ta);
-    ta.classList.add("zoom");
-    $("zoomBar").classList.add("on");
-    zoomPlace();
-    window.visualViewport.addEventListener("resize", zoomPlace);
-    window.visualViewport.addEventListener("scroll", zoomPlace);
-  }
-  function zoomOff() {
-    if (!zoomTa) return;
-    var ta = zoomTa; zoomTa = null;
-    window.visualViewport.removeEventListener("resize", zoomPlace);
-    window.visualViewport.removeEventListener("scroll", zoomPlace);
-    ta.classList.remove("zoom"); ta.style.top = ""; ta.style.height = "";
-    $("zoomBar").classList.remove("on");
-    if (zoomSpacer && zoomSpacer.parentNode) zoomSpacer.parentNode.removeChild(zoomSpacer);
-    zoomSpacer = null;
-    autosize(ta);
-    window.scrollTo(0, zoomY);
-  }
-  $("f_body").addEventListener("focus", function () { zoomOn(this); });
-  $("f_body").addEventListener("blur", zoomOff);
-  $("zoomDone").addEventListener("click", function () { if (zoomTa) zoomTa.blur(); });
+  $("f_body").addEventListener("input", function () { growOnly(this); });
+  $("f_body").addEventListener("focus", function () { this.style.maxHeight = "none"; this.style.overflowY = "hidden"; growOnly(this); });
+  $("f_body").addEventListener("blur", function () { this.style.maxHeight = ""; this.style.overflowY = ""; });
 
   /* 글자를 치는 동안에는 화면(DOM)을 건드리지 않고, 잠깐 멈추면 한 번에 갱신한다 (iOS에서 화면이 튀는 것을 막기 위해) */
   var renderTimer = 0;
@@ -1400,6 +1402,12 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (!t.getAttribute) return;
+    var rn = t.getAttribute("data-rn"), rr = t.getAttribute("data-rr");
+    if (rn != null || rr != null) {
+      var ri = parseInt(rn != null ? rn : rr, 10);
+      if (state.roster[ri]) { state.roster[ri][rn != null ? "n" : "r"] = t.value; syncMembers(); save(); scheduleRender(); }
+      return;
+    }
     var f = t.getAttribute("data-f");
     if (f) { cur()[f] = t.value; save(); scheduleRender(); return; }
     var k = t.getAttribute("data-key");
@@ -1425,6 +1433,17 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     var tb = t.closest("[data-sel]");
     if (tb) { select(parseInt(tb.getAttribute("data-sel"), 10)); return; }
     if (t.closest("#btnAdd")) { addSlide(); return; }
+    var rd = t.closest("[data-rdel]");
+    if (rd) {
+      var di = parseInt(rd.getAttribute("data-rdel"), 10);
+      state.roster.splice(di, 1);
+      if (state.roster.length === 0) state.roster.push({ n: "", r: "" });
+      syncMembers(); save(); renderRoster(); scheduleRender(); return;
+    }
+    if (t.closest("#rosterAdd")) {
+      if (state.roster.length < MAX_ROSTER) { state.roster.push({ n: "", r: "" }); save(); renderRoster(); var ins = $("roster").querySelectorAll("[data-rn]"); if (ins.length) ins[ins.length - 1].focus(); }
+      return;
+    }
     var rm = t.closest("[data-rm]");
     if (rm) {
       cur().images.splice(parseInt(rm.getAttribute("data-rm"), 10), 1);
@@ -1503,7 +1522,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     }
     clearTimeout(clearTimer);
     clearArmed = false; b.textContent = "모두 비우기"; b.classList.remove("danger-armed");
-    state.team = ""; state.members = "";
+    state.team = ""; state.members = ""; state.roster = [];
     state.slides = seedSlides(); state.sel = 0;
     save(); renderEdit(true);
     toast("입력을 비웠어요");
@@ -1601,7 +1620,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     });
   }
   async function sharePayload(level) {
-    var o = { v: 5, tr: state.track, tm: state.team, mb: state.members, d: state.shownDate || todayStr(), s: [] };
+    var o = { v: 5, tr: state.track, tm: state.team, mb: (syncMembers(), state.members), ro: state.roster.filter(function (r) { return r.n.trim() || r.r.trim(); }).map(function (r) { return [r.n.trim(), r.r.trim()]; }), d: state.shownDate || todayStr(), s: [] };
     for (var i = 0; i < state.slides.length; i++) {
       var sl = state.slides[i], imgs = [];
       if (level) {
@@ -1705,6 +1724,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       }
       state.track = TRACKS[o.tr] ? o.tr : "T";
       state.team = String(o.tm || ""); state.members = String(o.mb || "");
+      if (Array.isArray(o.ro)) state.roster = o.ro.slice(0, MAX_ROSTER).map(function (r) { return { n: String((r && r[0]) || ""), r: String((r && r[1]) || "") }; });
       state.shownDate = typeof o.d === "string" ? o.d : "";
       state.slides = o.s.slice(0, MAX_SLIDES).map(function (a) {
         a = Array.isArray(a) ? a : [];
