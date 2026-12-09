@@ -179,7 +179,16 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
 .sl.lay-big.lay-left .sl-main.two { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .sl.lay-top .sl-main.two, .sl.lay-bottom .sl-main.two { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .sl.lay-top .sl-main.two .sl-pics { order: -1; }
-.sl-b { min-height: 0; overflow: hidden; font-size: calc(2.7cqw * var(--fit, 1) * var(--fs, 1) * var(--bm, 1)); line-height: var(--lh, 1.6); color: var(--sl-body, inherit); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sl-b.cover-b { white-space: normal; display: flex; flex-direction: column; justify-content: center; }
+.sl.only-title .sl-b.cover-b { justify-content: flex-start; }
+.cv-team { font-weight: 800; font-size: 1.7em; color: var(--sl-title, var(--a1)); margin-bottom: .5em; line-height: 1.2; }
+.cv-team.ph, .cv-none { opacity: .45; font-weight: 600; }
+.cv-mem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45em 1.6em; }
+.cv-mem div { overflow-wrap: anywhere; line-height: 1.35; }
+.cv-mem b { font-weight: 700; margin-right: .5em; }
+.cv-mem span { opacity: .72; }
+.cover-note { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--brand) 10%, transparent); font-size: 13px; line-height: 1.5; }
+.sl-b {  min-height: 0; overflow: hidden; font-size: calc(2.7cqw * var(--fit, 1) * var(--fs, 1) * var(--bm, 1)); line-height: var(--lh, 1.6); color: var(--sl-body, inherit); white-space: pre-wrap; overflow-wrap: anywhere; }
 .sl.b-bold .sl-b { font-weight: 700; }
 .sl.al-center .sl-t, .sl.al-center .sl-b { text-align: center; }
 .sl.al-right .sl-t, .sl.al-right .sl-b { text-align: right; }
@@ -387,13 +396,14 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     </div>
 
     <div class="field">
-      <label for="f_title">제목 <span class="opt">(선택)</span></label>
+      <label for="f_title" id="titleLab">제목 <span class="opt">(선택)</span></label>
       <input type="text" id="f_title" data-f="title" placeholder="이 슬라이드의 제목은 무엇인가요?" autocomplete="off">
     </div>
-    <div class="field">
+    <div class="field" id="bodyField">
       <label for="f_body">본문 <span class="opt">(선택)</span></label>
       <textarea id="f_body" data-f="body" rows="5" placeholder="이 슬라이드에서 전달할 핵심 내용은 무엇인가요?"></textarea>
     </div>
+    <div class="cover-note" id="coverNote" hidden>표지에는 선택한 <b>조</b>와 <b>조원 / 역할</b>이 자동으로 들어가요. 위 '트랙 & 조 선택하기'에서 입력하면 바로 반영돼요. 표지는 첫 장에 고정되어 삭제하거나 옮길 수 없어요.</div>
     <div class="attach">
       <div class="attach-row">
         <button type="button" class="btn small" id="btnAttach">이미지 업로드</button>
@@ -425,7 +435,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     <p class="sub" style="flex:1 1 220px;margin:0">처음부터 다시 쓰려면 입력과 이미지를 모두 비울 수 있어요.</p>
     <button class="btn small" id="btnClear" type="button">모두 비우기</button>
   </div>
-  <p class="hint-line" style="text-align:center">버전 4.7</p>
+  <p class="hint-line" style="text-align:center">버전 4.8</p>
 </main>
 
 <!-- 덱 모아보기 화면 -->
@@ -809,8 +819,12 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     var tr = TRACKS[state.track];
     return ["META Challenge", tr.name, state.team].filter(Boolean).join(" · ");
   }
+  function rosterRows() {
+    return state.roster.map(function (r) { return { n: r.n.trim(), r: r.r.trim() }; }).filter(function (r) { return r.n || r.r; });
+  }
   function makeSlide(sl, n, withFoot, ph) {
-    var hasBody = sl.body.trim().length > 0, hasImg = sl.images.length > 0;
+    var cover = n === 1, rows = cover ? rosterRows() : [];
+    var hasBody = cover ? (!!state.team || rows.length > 0 || !!ph) : sl.body.trim().length > 0, hasImg = sl.images.length > 0;
     var es = effStyle(sl), dz = es.dz, tdz = es.tdz, bdz = es.bdz;
     var r = el("div", "sl" + (!hasBody && !hasImg ? " only-title" : "") + (dz.cls.length ? " " + dz.cls.join(" ") : ""));
     var tm = tdz.mult !== 1 ? tdz.mult : dz.tm, bm = bdz.mult !== 1 ? bdz.mult : dz.bm;
@@ -841,7 +855,22 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     }
     if (hasBody || hasImg) {
       var main = el("div", "sl-main" + (hasBody && hasImg ? " two" : ""));
-      if (hasBody) {
+      if (hasBody && cover) {
+        var cb = el("div", "sl-b cover-b" + (bdz.shadow ? " tsh" : ""));
+        var tdiv = el("div", "cv-team" + (state.team ? "" : " ph"), state.team || "조를 선택하세요");
+        cb.appendChild(tdiv);
+        if (rows.length) {
+          var mg = el("div", "cv-mem");
+          rows.forEach(function (r) {
+            var d = el("div");
+            if (r.n) d.appendChild(el("b", "", r.n));
+            if (r.r) d.appendChild(el("span", "", r.r));
+            mg.appendChild(d);
+          });
+          cb.appendChild(mg);
+        } else if (ph) cb.appendChild(el("div", "cv-none", "조원 이름 / 역할을 입력하세요"));
+        main.appendChild(cb);
+      } else if (hasBody) {
         var bt = sl.body.trim();
         if (bdz.numbered) bt = numberize(bt);
         else if (bdz.bullets || dz.bullets) bt = bulletize(bt);
@@ -919,7 +948,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   }
   function renderLive() {
     var sl = cur();
-    $("liveLab").textContent = "슬라이드 " + (state.sel + 1) + " 미리보기";
+    $("liveLab").textContent = "슬라이드 " + (state.sel + 1) + (state.sel === 0 ? " (표지)" : "") + " 미리보기";
     var box = $("livePrev");
     var s = makeSlide(sl, state.sel + 1, true, true);
     if (box.replaceChildren) box.replaceChildren(s); else { box.innerHTML = ""; box.appendChild(s); }
@@ -1094,14 +1123,14 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     var chips = $("chips");
     chips.innerHTML = "";
     [
-      ["제목 입력(선택)", sl.title.trim().length > 0],
+      [state.sel === 0 ? "표지 제목 입력(필수)" : "제목 입력(선택)", sl.title.trim().length > 0],
       ["본문 입력(선택)", sl.body.trim().length > 0],
       ["이미지 업로드(선택)", sl.images.length > 0],
       ["디자인 편집(선택)", anyDesign(sl)]
     ].forEach(function (c) { chips.appendChild(el("span", "chip" + (c[1] ? " ok" : ""), c[0])); });
 
-    var total = state.slides.length, hasContent = state.slides.some(sDone);
-    var conds = [["조 선택", !!state.team], ["슬라이드 내용 1장 이상", hasContent]];
+    var total = state.slides.length, hasContent = state.slides[0].title.trim().length > 0;
+    var conds = [["조 선택", !!state.team], ["표지 제목 입력", hasContent]];
     var met = conds.filter(function (c) { return c[1]; }).length;
     var cb = $("conds");
     cb.innerHTML = "";
@@ -1115,12 +1144,17 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     var msg = $("genMsg");
     if (ready) msg.innerHTML = "<b>완성 조건을 모두 채웠어요.</b> 발표자료를 완성해 볼까요?";
     else if (hasContent) msg.textContent = "위에서 조를 선택하면 발표자료를 완성할 수 있어요.";
-    else msg.textContent = "슬라이드에 내용을 한 가지라도 적고 조를 선택하면 발표자료를 완성할 수 있어요.";
-    $("btnLeft").disabled = state.sel === 0;
-    $("btnRight").disabled = state.sel === state.slides.length - 1;
-    $("btnDel").disabled = total <= 1;
+    else if (state.team) msg.textContent = "1페이지(표지)의 제목을 입력하면 발표자료를 완성할 수 있어요.";
+    else msg.textContent = "1페이지(표지)의 제목을 적고 조를 선택하면 발표자료를 완성할 수 있어요.";
+    var isCover = state.sel === 0;
+    $("btnLeft").disabled = state.sel <= 1;
+    $("btnRight").disabled = isCover || state.sel === state.slides.length - 1;
+    $("btnDup").disabled = isCover;
+    $("btnDel").disabled = isCover || total <= 1;
+    $("bodyField").hidden = isCover; $("coverNote").hidden = !isCover;
+    $("titleLab").innerHTML = isCover ? '표지 제목 <span class="opt" style="color:#e5484d">(필수)</span>' : '제목 <span class="opt">(선택)</span>';
   }
-  function isReady() { return !!state.team && state.slides.some(sDone); }
+  function isReady() { return !!state.team && state.slides[0].title.trim().length > 0; }
 
   function renderTracks() {
     var tb = document.querySelectorAll(".track");
@@ -1463,7 +1497,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   }
   function moveSlide(d) {
     var j = state.sel + d;
-    if (j < 0 || j >= state.slides.length) return;
+    if (state.sel === 0 || j < 1 || j >= state.slides.length) return;
     var a = state.slides;
     var tmp = a[state.sel]; a[state.sel] = a[j]; a[j] = tmp;
     state.sel = j;
@@ -1472,6 +1506,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
   $("btnLeft").addEventListener("click", function () { moveSlide(-1); });
   $("btnRight").addEventListener("click", function () { moveSlide(1); });
   $("btnDup").addEventListener("click", function () {
+    if (state.sel === 0) { toast("표지는 복제할 수 없어요"); return; }
     if (state.slides.length >= MAX_SLIDES) { toast("슬라이드는 최대 " + MAX_SLIDES + "장까지 만들 수 있어요"); return; }
     var c = JSON.parse(JSON.stringify(cur()));
     c.id = uid();
@@ -1490,6 +1525,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
     if (on) delTimer = setTimeout(function () { armDel(false); }, 3000);
   }
   $("btnDel").addEventListener("click", function () {
+    if (state.sel === 0) { toast("표지는 삭제할 수 없어요"); return; }
     if (state.slides.length <= 1) { toast("슬라이드는 최소 1장이 필요해요"); return; }
     if (!delArmed) { armDel(true); return; }
     armDel(false);
@@ -1631,7 +1667,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
           } catch (e) {}
         }
       }
-      o.s.push([sl.title, sl.body, sl.memo, imgs, styleEmpty(sl.st) ? 0 : sl.st, sl.lg ? [sl.design, sl.td, sl.bd] : 0]);
+      o.s.push([sl.title, i === 0 ? "" : sl.body, sl.memo, imgs, styleEmpty(sl.st) ? 0 : sl.st, sl.lg ? [sl.design, sl.td, sl.bd] : 0]);
     }
     return o;
   }
@@ -1725,6 +1761,7 @@ input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-c
       state.track = TRACKS[o.tr] ? o.tr : "T";
       state.team = String(o.tm || ""); state.members = String(o.mb || "");
       if (Array.isArray(o.ro)) state.roster = o.ro.slice(0, MAX_ROSTER).map(function (r) { return { n: String((r && r[0]) || ""), r: String((r && r[1]) || "") }; });
+      else state.roster = state.members.split(/[,，、]/).map(function (x) { return { n: x.trim(), r: "" }; }).filter(function (r) { return r.n; });
       state.shownDate = typeof o.d === "string" ? o.d : "";
       state.slides = o.s.slice(0, MAX_SLIDES).map(function (a) {
         a = Array.isArray(a) ? a : [];
